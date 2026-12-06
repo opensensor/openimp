@@ -2,6 +2,7 @@
 """Check the complete T32 reconstruction source set against audit hashes."""
 
 import hashlib
+import gzip
 import json
 from pathlib import Path
 
@@ -21,6 +22,12 @@ assert audit["function_count"] == audit["quarantine_count"] + audit["promotion_r
 
 source = root / report["whole_driver_compile"]["artifacts"]["source"]
 assert hashlib.sha256(source.read_bytes()).hexdigest() == audit["source_sha256"]
+
+export_hash = hashlib.sha256()
+with gzip.open(root / "libimp-t32-whole-binary.json.gz", "rb") as export:
+    for chunk in iter(lambda: export.read(1024 * 1024), b""):
+        export_hash.update(chunk)
+assert export_hash.hexdigest() == manifest["export_sha256"]
 
 expected = set()
 for candidate in audit["promotion_review"] + audit["quarantine"]:

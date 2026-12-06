@@ -4,6 +4,11 @@ This directory preserves the complete generated source set from the T32
 `libimp.so` matching run. The input was the Campan4 T32 2.2.0 uClibc library,
 SHA-256 `01b160007ce07eb2b0afed79041761125796f6cda4609fe1c00d5684d4ec7188`.
 The OEM binary itself is not included.
+The Binary Ninja whole-binary export is included as
+`libimp-t32-whole-binary.json.gz`; its uncompressed hash is checked against the
+run manifest. `tooling/` preserves the export, matching, probe, and audit
+scripts from the original reconstruction workspace. Its launcher expects that
+workspace layout and is provided for provenance.
 
 `functions/` contains all 3,095 generated candidate bodies, including the 205
 that failed isolated compilation and 22 raw prompt-only candidates. The other
