@@ -2,26 +2,30 @@
 
 `libimp_t32.repaired.c` is a separate copy of the generated whole-program seed.
 The original source under `../../src/` and its audit hash remain unchanged.
-This checkpoint reduced GCC 16 structural errors from **342 to 56** using the
-T32 toolchain with `-fpermissive`. It does **not** compile yet.
+The T32 compiler now produces an ELF32 MIPS relocatable object from this copy:
+the structural diagnostic count fell from **342 to 0** with `-fpermissive`.
+`compile-error.txt` records the current empty diagnostic snapshot.
 
-The first pass fixed duplicate type declarations, an undefined packed load
-type, misspelled callback typedefs, a GP slot lookup, two malformed function
-signatures, a stray top-level statement, and incorrect `stderr` use. It added
-declarations for library and omitted target functions and linked chroma-filter
-aliases to the seed's existing `g_chromaFilter` data. These aliases are
-provisional and need assembly review before runtime use. A later pass added
-libgcc double-word representation, luma table aliases, destructor state, and
-an explicit 32-bit decrement for the generated print counter.
+Reproduce this compile with:
 
-`-fpermissive` is required here because the installed GCC 16 rejects many
-pointer conversions in this generated C that GCC 5 accepted. It does not make
-the source type-safe. `compile-error.txt` is the current diagnostic snapshot.
-Run `T32_CC=/path/to/mipsel-linux-gcc sh research/t32/repairs/whole_module/check.sh`
-to reproduce the current failure. No object or library from this source should
-be deployed.
+```sh
+T32_CC=/path/to/mipsel-linux-gcc sh research/t32/repairs/whole_module/check.sh
+```
 
-The latest pass corrected conflicting prototypes, used the generated AO attribute
-structure explicitly, consolidated filter table references, and added BSS/GOT
-symbol declarations backed by names and addresses in the Binary Ninja export.
-Their C types and sizes remain provisional.
+This is an object compile milestone. It is not a link or runtime validation.
+The compiled object still has 214 undefined symbol entries, including generated
+pseudocalls such as `CALL_T9`, `IMP_LOG_WRITE`, and `IMP_BASE_MOVE_PROCESS`.
+`-fpermissive` is needed because GCC 16 rejects pointer conversions accepted by
+the GCC 5 toolchain used during candidate generation. The generated C is not
+type-safe or assembly-equivalent. Do not deploy this object or a library built
+from it.
+
+Repairs in this copy include duplicate type cleanup, declarations for missing
+GOT and BSS data, filter-table references, corrected prototypes, and constants
+checked against the OEM ELF. The `IMP_OSD_Stop` control flow and log calls were
+rewritten against its disassembly. Other model-generated functions still need
+independent assembly review. In particular, `sub_182f70` and `sub_187ec8`
+contain provisional call and string mappings; `sub_187624` uses the OEM GOT
+segment bases as absolute C pointers; and `IMP_IVS_DestroyMoveInterface`
+preserves an undecoded instruction word. These are compile repairs, not verified
+implementations.

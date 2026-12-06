@@ -14,6 +14,25 @@
 #define LUMA_FILTER_ROW_HALFWORDS 8
 #define G_CHROMAFILTER_ADDR ((uintptr_t)g_chromaFilter)
 #define got_pos_info ((struct tree_pt_entry *)(void *)pos_info)
+/* Values checked against the named OEM function disassemblies. */
+#define IMP_AI_MAX_DEV_NUM 2
+#define IMP_AI_MAX_CHN_NUM 0x310 /* byte stride of aiDev, despite the model name */
+#define IMP_AI_CHN_GAIN_OFF 0x184
+#define IMP_LOG_ERROR 6
+#define IMP_LOG_DEBUG 3
+#define IMP_MODULE_ID_OSD 2
+#define IMP_OSD_MAX_RGN_HANDLE 128
+#define IMP_OSD_MAX_GRP_NUM 12
+#define IMP_ERR_INVALIDDEVID 0x80020010u
+#define IMP_ERR_INVALIDHANDLE 0x80020002u
+#define IMP_ERR_INVALIDPARAM 0x80020001u
+#define IMP_OK 0
+#define IMP_IVS_MAX_CHN_NUM 65
+#define STR_POOL_BASE ((const char *)0x1f0000u) /* OEM GOT -32724 */
+#define STR_POOL_ALT ((const char *)0x1e0000u) /* OEM GOT -32696 */
+extern int dump_base_move_ivs; /* OEM GOT -31808 */
+#define FLAG_PTR (&dump_base_move_ivs)
+#define CALL_INDIRECT(fn, args) fn args
 #ifndef NULL
 #define NULL ((void *)0)
 #endif
@@ -68,6 +87,7 @@ typedef int (*indirect_fn_t)();
 typedef int (*flush_fn_t)();
 typedef int (*fifo_free_fn_t)();
 typedef int (*log_fun_fn_t)();
+typedef int (*fn_log_t)();
 typedef log_fun_fn_t logfun_fn_t;
 typedef int (*imp_log_fun_t)();
 typedef imp_log_fun_t log_fun_t;
@@ -335,6 +355,7 @@ extern int i264e_get_rc_version();
 extern int i265e_get_rc_version();
 extern uintptr_t __jz_video_vbm_virt_to_phys();
 extern int IMP_IVS_ReleaseData();
+extern int func_deinit();
 extern int __scheduler_cpu_destroy();
 extern int __dma_alloc_destroy();
 extern int __board_destroy();
@@ -368,9 +389,21 @@ static unsigned char pos_info[0x6c];
 static unsigned int point_cnt;
 static int point_x, point_y;
 static uintptr_t __got_ipnum, __got_ispFd, __got_alloc_ipu, __got_ipu_mutex;
+static uintptr_t __got_primitives;
 static int aoDev;
 static unsigned char audioEncChn[0x330], audioDencChn[0x1fc];
 static uintptr_t ipu_vbuf, ipu_ipufd;
+/* Exact words from .rodata in the hashed T32 input, at 0x1c59e0/0x1e9c9c. */
+static const uint32_t jump_table_1c59e0[23] = {
+    0xffe6eb90, 0xffe6eba4, 0xffe6ebb8, 0xffe6ebcc, 0xffe6ebe0,
+    0xffe6ebf4, 0xffe6ec08, 0xffe6ec1c, 0xffe6ec30, 0xffe6ec44,
+    0xffe6ecd0, 0xffe6ec58, 0xffe6ec6c, 0xffe6ec80, 0xffe6ec94,
+    0xffe6eca8, 0xffe6ecbc, 0xffe6ecd0, 0xffe6ecd0, 0xffe6ecd0,
+    0xffe6ecd0, 0xffe6ecd0, 0xffe6eb7c,
+};
+static const uint32_t frm_smd_lvl_thrd[4] = { 8000, 6000, 4000, 2000 };
+/* GOT 0x201ae0 points to 0x1c0000; table is at 0x1b81f0. */
+static const int32_t csp_to_vpu_table[6] = { 8, -1, -1, 8, 12, 0 };
 static unsigned char data_2028e4[16384];
 static unsigned char data_2054a0[16384];
 static unsigned char data_205578[16384];
@@ -2578,7 +2611,7 @@ void codec_deinit();
 int32_t codec_enc();
 int32_t codec_black();
 int64_t codec_request_vbinfo();
-int32_t codec_release_vbinfo();
+void codec_release_vbinfo();
 int32_t I265eDecTypeAndRD_I265eDecTypeAndRD();
 int32_t I265eDecTypeAndRD_destroy();
 int32_t I265eDecTypeAndRD_getWeakLightScene();
@@ -31461,22 +31494,22 @@ int32_t arg2;
     uint32_t mapbase;
 
     if (off >= 0x80001u) {
-        int ret = (*call_pp)();
-        (*call_pp)(6, ret, 2, 0, 0, 109, 0, 0, (void *)log_pp);
+        int ret = IMP_Log_Get_Option();
+        imp_log_fun(6, ret, 2, 0, 0, 109, 0, 0, &_gp);
         return -1;
     }
 
-    mapbase = *mapbase_pp;
+    mapbase = *__got_alg_mapbase;
     if (mapbase != 0) {
-        if (*fd_pp != 0) {
+        if (*__got_alg_fd != 0) {
             *(volatile uint32_t *)(mapbase + off) = (uint32_t)arg2;
             return 0;
         }
     }
 
     {
-        int ret = (*call_pp)();
-        (*call_pp)(6, ret, 2, 0, 0, 105, 0, 0, (void *)log_pp);
+        int ret = IMP_Log_Get_Option();
+        imp_log_fun(6, ret, 2, 0, 0, 105, 0, 0, &_gp);
         return -1;
     }
 }
@@ -40649,7 +40682,7 @@ int32_t arg1;
         return result;
     }
 
-    mutex = (char *)__got__jz_direct_mutex + result * 0x18;
+    mutex = (char *)&__got__jz_direct_mutex + result * 0x18;
     dbg_cnt[5] += 1;
     pthread_mutex_lock(mutex);
 
@@ -124892,11 +124925,11 @@ codec_request_vbinfo0x5d0:
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_00000000000825f8 origin=model_output original=codec_release_vbinfo */
-int32_t codec_release_vbinfo(arg1)
+void codec_release_vbinfo(arg1)
 void* arg1;
 {
-	return hwicodec_release_vbinfo(*(int32_t *)((char *)arg1 + 0xd3c),
-	                               *(int32_t *)((char *)arg1 + 0xd40));
+	hwicodec_release_vbinfo(*(int32_t *)((char *)arg1 + 0xd3c),
+	                           *(int32_t *)((char *)arg1 + 0xd40));
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_0000000000082620 origin=fragment_seed original=I265eDecTypeAndRD_I265eDecTypeAndRD */
@@ -287175,8 +287208,8 @@ int done;
 {
 	if (lim == idx + 1) {
 		if (done != cnt + 1)
-			(void)&ldc_cb_a;
-		(void)&ldc_cb_b;
+			(void)0;
+		(void)0;
 	}
 	if (*(hdr + 1) < 0)
 		goto out;
@@ -287480,7 +287513,7 @@ int32_t arg15;
 	if (arg4 != arg10)
 		goto join;
 
-	lut = *(const float *)((const char *)arg14 + LUT_OFF);
+	lut = *(const float *)((const char *)arg14 - 32520);
 	if (lut <= arg13) {
 		bias = (int32_t)0x80000000;
 		return bias | arg4;
@@ -287488,7 +287521,7 @@ int32_t arg15;
 
 	idx = (int32_t)arg13;
 
-	lut = *(const float *)((const char *)arg14 + LUT_OFF);
+	lut = *(const float *)((const char *)arg14 - 32520);
 	if (lut <= arg13b)
 		return idx + arg4;
 
@@ -295616,7 +295649,7 @@ int riscv_mem_alloc()
     char *err_str;
     uint32_t mem_addr;
 
-    if (*gISPdev == 1) {
+    if (*(uint32_t *)(uintptr_t)gISPdev == 1) {
         result = IMP_Alloc_direct(&riscv_mem, 0x4000, "riscv_mem", 1, 0);
     } else {
         result = IMP_Alloc_direct(&riscv_mem, 0x2000, "riscv_mem", 1, 0);
@@ -341385,20 +341418,20 @@ int32_t IMP_ISP_LDC_GetAttr()
 {
 	int logopt = IMP_GET_LOG_OPT();
 
-	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1567,
-	    ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
-	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1567,
-	    ISP_TS_FNAME, ISP_TS_DEPR);
+	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", __FILE__, 0x1567,
+	    "IMP_ISP_LDC_GetAttr", "WARNING: [%s & %d]  CODE=%d", "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
+	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", __FILE__, 0x1567,
+	    "IMP_ISP_LDC_GetAttr", "WARNING!!! The interface has been deprecated. Please do not use it!\n");
 
-	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1568,
-	    ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1568, 0x100a);
-	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1568,
-	    ISP_TS_FNAME, ISP_TS_DEPR);
+	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", __FILE__, 0x1568,
+	    "IMP_ISP_LDC_GetAttr", "WARNING: [%s & %d]  CODE=%d", "IMP_ISP_LDC_GetAttr", 0x1568, 0x100a);
+	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", __FILE__, 0x1568,
+	    "IMP_ISP_LDC_GetAttr", "WARNING!!! The interface has been deprecated. Please do not use it!\n");
 
-	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1569,
-	    ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1569, 0x100a);
-	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1569,
-	    ISP_TS_FNAME, ISP_TS_DEPR);
+	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", __FILE__, 0x1569,
+	    "IMP_ISP_LDC_GetAttr", "WARNING: [%s & %d]  CODE=%d", "IMP_ISP_LDC_GetAttr", 0x1569, 0x100a);
+	IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", __FILE__, 0x1569,
+	    "IMP_ISP_LDC_GetAttr", "WARNING!!! The interface has been deprecated. Please do not use it!\n");
 
 	return 0;
 }
@@ -353515,7 +353548,7 @@ int32_t arg1;
 int32_t* arg2;
 {
     int32_t* gISPdev_1 = gISPdev;
-    if (*gISPdev == 0) {
+    if (*(uint32_t *)(uintptr_t)gISPdev == 0) {
         imp_log_fun(5, IMP_Log_Get_Option(), 2, "IMP-ISP", "/home_a/ingenic/isvp_t33/proj/sdk-lv3/src/imp/isp/isp_tseries.c", 0x1c1f, "JZ_ISP_LDC_online_Get_LUT", "WARNING: [%s & %d]  CODE=%d", "JZ_ISP_LDC_online_Get_LUT", 0x1c1f, 0x1003);
         imp_log_fun(5, IMP_Log_Get_Option(), 2, "IMP-ISP", "/home_a/ingenic/isvp_t33/proj/sdk-lv3/src/imp/isp/isp_tseries.c", 0x1c1f, "JZ_ISP_LDC_online_Get_LUT", "MSG: T32 not support!\n");
         return 0xfffff003;
@@ -434363,22 +434396,26 @@ int32_t arg1;
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_000000000017de70 origin=model_output original=IMP_OSD_Stop */
-int IMP_OSD_Stop(group)
-int group;
+int IMP_OSD_Stop(int group)
 {
+    const char *file = "/home_a/ingenic/isvp_t33/proj/sdk-lv3/src/imp/osd/osd.c";
+    const char *name = "IMP_OSD_Stop";
+    int opt;
+    char *osd;
+
     if (group >= 12) {
-        int opt = (*get_opt_slot)();
-        (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
-        return -2147352575;
+        opt = IMP_Log_Get_Option();
+        imp_log_fun(6, opt, 2, &data_1ddfb4, file, 0xa1f, name,
+                    "%s, Invalidate Group Num\n", name);
+        return 0x80020001u;
     }
 
-    {
-        char *base = (char *)*gosd_slot;
-        char *osd = base + (long)group * 9240;
-        int opt = (*get_opt_slot)();
-        *(int *)(osd + 0x240c) = 0;
-        (*log_slot)(3, opt, 2, *file_slot, 0xa25, *name_slot, *fmt_grp_slot, *name_slot, 0xa25, group);
-    }
+    osd = (char *)*(void **)((char *)imp_osd_module_base + 25140)
+        + group * 9240;
+    *(int *)(osd + 0x240c) = 0;
+    opt = IMP_Log_Get_Option();
+    imp_log_fun(3, opt, 2, &data_1ddfb4, file, 0xa25, name,
+                "[%s][%d]group:%d\n", name, 0xa25, group);
     return 0;
 }
 
@@ -438112,7 +438149,7 @@ int chnNum;
 		ret = -1;
 		log_fun(6, logopt, 2, (void *)0x1e7660u,
 			(const char *)0x1e7664u,
-			788, (const char *)&__func___7479u,
+			788, (const char *)"IMP_IVS_GetResult",
 			(const char *)0x1e798cu);
 	} else {
 		if (!*(void **)0x226244u) {
@@ -438120,7 +438157,7 @@ int chnNum;
 			ret = -1;
 			log_fun(6, logopt, 2, (void *)0x1e7660u,
 				(const char *)0x1e7664u,
-				794, (const char *)&__func___7479u,
+				794, (const char *)"IMP_IVS_GetResult",
 				(const char *)0x1e7cb0u);
 		} else {
 			ctx = (struct ivs_ctx *)(*(char **)0x226244u + chnNum * 0x48);
@@ -438130,8 +438167,8 @@ int chnNum;
 				ret = -1;
 				log_fun(6, logopt, 2, (void *)0x1e7660u,
 					(const char *)0x1e7664u,
-					799, (const char *)&__func___7479u,
-					(const char *)&__func___7479u,
+					799, (const char *)"IMP_IVS_GetResult",
+					(const char *)"IMP_IVS_GetResult",
 					(const char *)0x1e76a8u);
 			} else {
 				if (handler->getResult && handler->getResult(handler) >= 0) {
@@ -438141,7 +438178,7 @@ int chnNum;
 					ret = -1;
 					log_fun(6, logopt, 2, (void *)0x1e7660u,
 						(const char *)0x1e7664u,
-						806, (const char *)&__func___7479u,
+						806, (const char *)"IMP_IVS_GetResult",
 						(const char *)0x1e7660u,
 						handler->getResult);
 				}
@@ -438469,49 +438506,41 @@ int32_t MoveExit()
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_0000000000182f70 origin=model_output original=sub_182f70 */
-int sub_182f70(arg1)
-void *arg1;
+int sub_182f70(void *arg1)
 {
-    void **s0 = *(void **)(((char *)arg1) + 48);
-    void **v0;
-    int    a0;
+    char *move = *(char **)((char *)arg1 + 48);
+    void *node;
+    int opt;
 
-    if (s0 == 0) {
-        int v0_4 = ((int (*)(void *))_imp.slot_844c)(arg1);
-        ((void (*)(int, int, int, char *, char *, int, char *))
-            _imp.slot_8808)(6, v0_4, 2,
-                (char *)_imp.slot_8048 + 32552,
-                (char *)_imp.slot_802c - 30844, 75,
-                (char *)_imp.slot_8048 + 32452);
-        return v0_4;
+    if (!move) {
+        opt = IMP_Log_Get_Option();
+        imp_log_fun(6, opt, 2, (const char *)0x1e7f28,
+                    (const char *)0x1e87b4, 75,
+                    (const char *)0x1e7ec4, (const char *)0x1e801c);
+        return 0;
     }
 
-    v0 = *(void **)(((char *)s0) + 1112);
-    if (v0 == 0) {
-        int v0_6 = ((int (*)(void *))_imp.slot_844c)(arg1);
-        ((void (*)(int, int, int, char *, char *, int, char *))
-            _imp.slot_8808)(6, v0_6, 2,
-                (char *)_imp.slot_8048 + 32572,
-                (char *)_imp.slot_802c - 30844, 82,
-                (char *)_imp.slot_8048 + 32452);
+    node = *(void **)(move + 1112);
+    if (!node) {
+        opt = IMP_Log_Get_Option();
+        imp_log_fun(6, opt, 2, (const char *)0x1e7f3c,
+                    (const char *)0x1e87b4, 82,
+                    (const char *)0x1e7ec4, (const char *)0x1e801c);
     } else {
-        a0 = *(int *)(((char *)v0) + 8);
-        if (a0 != 0) {
-            ((void (*)(void *))_imp.slot_844c)((void *)(long)a0);
-            ((void (*)(void *))_imp.slot_844c)(v0);
-            *(void **)(((char *)arg1) + 48) = 0;
-            return ((int (*)(void *))_imp.slot_8748)(s0);
+        void *child = *(void **)((char *)node + 8);
+        if (child)
+            free(child);
+        else {
+            opt = IMP_Log_Get_Option();
+            imp_log_fun(6, opt, 2, (const char *)0x1e7f58,
+                        (const char *)0x1e87b4, 87,
+                        (const char *)0x1e7ec4, (const char *)0x1e801c);
         }
-        ((void (*)(int, int, int, char *, char *, int, char *))
-            _imp.slot_8808)(6, ((int (*)(int))_imp.slot_8680)(a0), 2,
-                (char *)_imp.slot_8048 + 32600,
-                (char *)_imp.slot_802c - 30844, 87,
-                (char *)_imp.slot_8048 + 32452);
+        free(node);
     }
-
-    ((void (*)(void *))_imp.slot_844c)(v0);
-    *(void **)(((char *)arg1) + 48) = 0;
-    return ((int (*)(void *))_imp.slot_8748)(s0);
+    imp_free_move(move);
+    *(void **)((char *)arg1 + 48) = 0;
+    return 0;
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_000000000018312c origin=model_output original=MoveInit */
@@ -439007,12 +439036,11 @@ int32_t arg3;
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_00000000001838fc origin=model_output original=IMP_IVS_DestroyMoveInterface */
-int32_t IMP_IVS_DestroyMoveInterface(anchor)
-int32_t anchor;
+/* OEM body ends in an undecoded word; preserve it without inventing a handle. */
+__attribute__((noreturn)) int IMP_IVS_DestroyMoveInterface(int anchor)
 {
-	int32_t handle = IVS_MOVE_IFC_BASE + anchor;
-
-	return handle;
+    __asm__ volatile (".word 0x7000600c");
+    __builtin_unreachable();
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_0000000000183918 origin=fragment_seed original=sub_183918 */
@@ -442131,7 +442159,7 @@ const char *file_b;
     len = ivs->len;
     *out = len + idx * 0x18;
 
-    if (g_bm_flags & 1) {
+    if (g_bm_flags[0] & 1) {
         ivs2 = (struct bm_ivs *)((char *)ctx->ivs2 + idx * 0x18);
         res = IMP_Log_Get_Option();
         gp_log(6, res, 2, file_a - 0x7820);
@@ -442721,27 +442749,17 @@ int32_t BaseMoveSetParam()
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_0000000000187ec8 origin=model_output original=sub_187ec8 */
-int sub_187ec8(arg1, arg2, arg3)
-void *arg1;
-int arg2;
-int arg3;
+int sub_187ec8(void *arg1, int arg2, int arg3)
 {
-	void *param = *(void **)((char *)arg1 + 0x30);
-
-	if (param) {
-		int (*fn)(void *) =
-			(int (*)(void *))gp_table[7698];
-		return fn(param);
-	}
-
-	int (*bms)(void *) = (int (*)(void *))gp_table[7698];
-	int ret = bms(param);
-
-	int (*log)(int, ...) = (int (*)(int, ...))gp_table[7710];
-	log(6, ret, 2, (const char *)gp_table[7683],
-	    arg2, arg3, 0xf7, 0);
-
-	return -1;
+    void *param = *(void **)((char *)arg1 + 0x30);
+    int opt;
+    if (param)
+        return (int)imp_set_base_move_param(param, arg2);
+    opt = IMP_Log_Get_Option();
+    imp_log_fun(6, opt, 2, (const char *)0x1e7f28,
+                (const char *)0x1f8790, 0xf7,
+                (const char *)0x1f8918, 0);
+    return -1;
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_0000000000187f48 origin=model_output original=BaseMoveGetParam */
