@@ -113349,10 +113349,10 @@ i264e_thread_notify_wait:
 int32_t i264e_get_bitstream_cleanup_route(arg1)
 void *arg1;
 {
-    unlock_fn_t unlock = i264e_unlock_route;
+    unlock_fn_t unlock = pthread_mutex_unlock;
     if (*(int32_t *)((char *)arg1 + 0x28) < 2)
-        return mutex_unlock((void *)((char *)*(void **)((char *)arg1 + 0x41d8) + 0x378));
-    return mutex_unlock((void *)((char *)*(void **)((char *)arg1 + 0x26c8) + 0x134));
+        return unlock((void *)((char *)*(void **)((char *)arg1 + 0x41d8) + 0x378));
+    return unlock((void *)((char *)*(void **)((char *)arg1 + 0x26c8) + 0x134));
 }
 
 /* WHOLE_PROGRAM_CANDIDATE fn_0000000000078418 origin=fragment_seed original=i264e_get_bitstream */
@@ -137165,7 +137165,7 @@ int32_t arg2;
 int I265eScalingList_init(arg1)
 void *arg1;
 {
-    int result = (int)__memset(arg1, 0, 0x544);
+    int result = (int)memset(arg1, 0, 0x544);
     ((unsigned char *)arg1)[0x540] = 0;
     ((unsigned char *)arg1)[0x541] = 0;
     return result;
@@ -186352,15 +186352,14 @@ int arg3;
 int arg4;
 int arg5;
 {
-    volatile memset_fn_t fn = (memset_fn_t)((char *)__builtin_mips_get_gp() - 27872);
     int i;
 
     if (arg4 <= 0)
         return;
 
     for (i = 0; i != arg4; i++) {
-        fn(arg1 - arg5, (unsigned char)*arg1, (unsigned long)arg5);
-        fn(arg1 + arg3, (unsigned char)*(arg1 + arg3 - 1), (unsigned long)arg5);
+        memset(arg1 - arg5, (unsigned char)*arg1, (unsigned long)arg5);
+        memset(arg1 + arg3, (unsigned char)*(arg1 + arg3 - 1), (unsigned long)arg5);
         arg1 += arg2;
     }
 }
@@ -378787,8 +378786,6 @@ uint32_t codeword;
     void **slot;
     int32_t (*fn)();
     sw = codeword & 0xff;
-    g = __builtin_mips_get_gp();
-
     g = &__gnu_local_gp;
     qj = fn((code[0x18 / 2] >> 2), code[0x28 / 2]);
 
@@ -419295,7 +419292,7 @@ int32_t arg3;
     double pi_over_fs = 6.3886672646706888e-315; 
     double tan_arg = d_ratio * pi_over_fs;
     
-    double d_tan = _imp_tan(tan_arg);
+    double d_tan = tan(tan_arg);
     float f_tan = (float)d_tan;
     
     float f_2tan = f_tan + f_tan;
