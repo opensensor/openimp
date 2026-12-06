@@ -1,0 +1,39 @@
+int32_t IMP_IVS_CreateGroup(int32_t arg1, int32_t arg2)
+{
+    int32_t log_option;
+    int32_t group_count;
+    int32_t used_flag;
+    int32_t group_num;
+    int32_t group_num_copy;
+    int32_t group_num_slot;
+    int32_t group_num_slot_shifted;
+    int32_t group_num_plus_ten;
+    int32_t group_num_plus_ten_shifted;
+    int32_t group_num_plus_ten_slot;
+    int32_t group_num_plus_ten_slot_shifted;
+    int32_t group_num_plus_ten_slot_shifted_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr;
+    int32_t group_num_plus_ten_slot_shifted_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value_ptr_value;
+    int32_t group_num_plus
+}

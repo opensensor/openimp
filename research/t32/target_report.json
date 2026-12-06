@@ -1,0 +1,129 @@
+{
+  "schema_version": "reconstruct-target-report-v1",
+  "supported": true,
+  "descriptor": {
+    "arch": "mips32",
+    "elf_class": "elf32",
+    "endianness": "little",
+    "abi": "o32",
+    "calling_convention": "mips_o32",
+    "toolchain": {
+      "triple": "mipsel-linux",
+      "cc": "/home/matteius/thingino-firmware-latest/output/master/wyze_campan4_t32nq_sc835hai_atbm6162s-4.4.94-uclibc/per-package/ingenic-sdk/host/bin/mipsel-linux-gcc",
+      "cflags": [
+        "-std=gnu99",
+        "-O2",
+        "-EL",
+        "-mabi=32",
+        "-march=mips32r2",
+        "-mhard-float",
+        "-mfp32",
+        "-mnan=legacy",
+        "-mabicalls",
+        "-fPIC",
+        "-G0",
+        "-fno-stack-protector"
+      ],
+      "objdump": "/home/matteius/thingino-firmware-latest/output/master/wyze_campan4_t32nq_sc835hai_atbm6162s-4.4.94-uclibc/per-package/ingenic-sdk/host/bin/mipsel-linux-objdump",
+      "kbuild_cross_compile": "/home/matteius/thingino-firmware-latest/output/master/wyze_campan4_t32nq_sc835hai_atbm6162s-4.4.94-uclibc/per-package/ingenic-sdk/host/bin/mipsel-linux-"
+    }
+  },
+  "fields": [
+    {
+      "field": "architecture",
+      "value": "mips32",
+      "selected_source": "binary_metadata",
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "binary_metadata",
+          "confidence": "high",
+          "detail": "binary.architecture=mipsel32"
+        }
+      ]
+    },
+    {
+      "field": "elf_class",
+      "value": "elf32",
+      "selected_source": "binary_metadata",
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "binary_metadata",
+          "confidence": "high",
+          "detail": "binary.address_size=32"
+        }
+      ]
+    },
+    {
+      "field": "endianness",
+      "value": "little",
+      "selected_source": "binary_metadata",
+      "confidence": "high",
+      "evidence": [
+        {
+          "source": "binary_metadata",
+          "confidence": "high",
+          "detail": "binary.endianness=little"
+        }
+      ]
+    },
+    {
+      "field": "abi",
+      "value": "o32",
+      "selected_source": "binary_metadata",
+      "confidence": "low",
+      "evidence": [
+        {
+          "source": "binary_metadata",
+          "confidence": "low",
+          "detail": "inferred o32 from mips32 binary metadata"
+        }
+      ]
+    },
+    {
+      "field": "calling_convention",
+      "confidence": "unknown"
+    },
+    {
+      "field": "kernel_profile",
+      "confidence": "unknown"
+    },
+    {
+      "field": "vendor_profile",
+      "confidence": "unknown"
+    },
+    {
+      "field": "toolchain_profile",
+      "value": {
+        "cc": "/home/matteius/thingino-firmware-latest/output/master/wyze_campan4_t32nq_sc835hai_atbm6162s-4.4.94-uclibc/per-package/ingenic-sdk/host/bin/mipsel-linux-gcc",
+        "cflags": [
+          "-std=gnu99",
+          "-O2",
+          "-EL",
+          "-mabi=32",
+          "-march=mips32r2",
+          "-mhard-float",
+          "-mfp32",
+          "-mnan=legacy",
+          "-mabicalls",
+          "-fPIC",
+          "-G0",
+          "-fno-stack-protector"
+        ],
+        "kbuild_cross_compile": "/home/matteius/thingino-firmware-latest/output/master/wyze_campan4_t32nq_sc835hai_atbm6162s-4.4.94-uclibc/per-package/ingenic-sdk/host/bin/mipsel-linux-",
+        "objdump": "/home/matteius/thingino-firmware-latest/output/master/wyze_campan4_t32nq_sc835hai_atbm6162s-4.4.94-uclibc/per-package/ingenic-sdk/host/bin/mipsel-linux-objdump",
+        "triple": "mipsel-linux"
+      },
+      "selected_source": "cli_flags",
+      "confidence": "explicit",
+      "evidence": [
+        {
+          "source": "cli_flags",
+          "confidence": "explicit",
+          "detail": "cli.toolchain"
+        }
+      ]
+    }
+  ]
+}

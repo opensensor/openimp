@@ -1,26 +1,26 @@
-# T32 2.2.0 reconstruction evidence
+# T32 2.2.0 reconstruction assets
 
-This directory preserves the reviewable results from the T32 `libimp.so`
-matching run. The input binary was the Campan4 T32 2.2.0 uClibc library with
+This directory preserves the complete generated source set from the T32
+`libimp.so` matching run. The input was the Campan4 T32 2.2.0 uClibc library,
 SHA-256 `01b160007ce07eb2b0afed79041761125796f6cda4609fe1c00d5684d4ec7188`.
-The OEM binary and the generated whole-program seed are not included.
+The OEM binary itself is not included.
 
-`audit.json` covers all 3,293 targets. The run produced 3,095 candidate bodies,
-but 205 did not compile in isolation, 198 targets had no candidate, and 22 were
-prompt-only. The whole-program seed failed compilation with 342 compiler errors
-across 167 named functions. Among the compiled candidates, 27 had less than 10%
-instruction coverage and 2,762 differed from the OEM assembly. The full audit
-quarantines 3,187 targets. In particular, the collapsed `IMP_OSD_RegisterRgn`
-candidate returned zero without performing the work in the 240-instruction
-target; it is excluded.
+`functions/` contains all 3,095 generated candidate bodies, including the 205
+that failed isolated compilation and 22 raw prompt-only candidates. The other
+198 target functions had no candidate body; they are listed in
+`fallback_triage.json`. `src/libimp_t32.recovered.c` is the generated
+whole-program seed. The run manifest, report, repair queue, triage, compiler
+diagnostics, and progress log are included so the failed and collapsed results
+remain inspectable. `audit.json` assigns every target to a review or
+quarantine category and records candidate hashes.
 
-`exact_candidates/` contains only the 106 individually compiled candidates
-that reached a normalized assembly match with no recorded hard rejection. These
-are **reference evidence**, not OpenIMP runtime source. They have not been
-linked together, exercised on a device, or validated against the T32 public
-API and kernel ABI. Do not add them to a build simply because they matched.
+The whole-program seed **does not compile**: its diagnostic log contains 342
+compiler errors across 167 named functions. Only 106 candidates reached a
+normalized assembly match; 27 compiled candidates cover less than 10% of their
+target instructions. For example, the collapsed `IMP_OSD_RegisterRgn` candidate
+returns zero despite a 240-instruction target. None of these assets are linked
+into OpenIMP. They are reconstruction evidence, not T32 runtime support.
 
 Run `python3 research/t32/verify_assets.py` from the repository root to check
-that every included candidate matches the audit's SHA-256 and that no
-quarantined candidate was bundled. T32 runtime support requires a separate
-implementation and device validation.
+that every candidate named in the audit is present and byte-for-byte unchanged,
+and that the whole-program source matches its reported hash.

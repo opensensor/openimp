@@ -1,0 +1,1412 @@
+/* regtrace: compile failure for source sha256 7a472b94c3bc2e6ade8b9c0aac5ec12f644b1ad2ff9c6c1b038ad1552aa1bcae.
+   If the source or object on disk has changed since, this log is stale. */
+compiler exited with status exit status: 1; stderr: ./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘ld_u32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:332:49: error: invalid use of undefined type ‘const struct u32_unaligned’
+  332 |         return ((const struct u32_unaligned *)p)->v;
+      |                                                 ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘st_u32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:336:36: error: invalid use of undefined type ‘struct u32_unaligned’
+  336 |         ((struct u32_unaligned *)p)->v = v;
+      |                                    ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c: At top level:
+./libimp-t32-v1/src/libimp_t32.recovered.c:349:8: error: redefinition of ‘struct timespec’
+  349 | struct timespec {
+      |        ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:36:8: note: originally defined here
+   36 | struct timespec { long tv_sec; long tv_nsec; };
+      |        ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:361:37: error: conflicting types for ‘pthread_cond_t’; have ‘struct <anonymous>’
+  361 | typedef struct { char __size[48]; } pthread_cond_t;
+      |                                     ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:43:55: note: previous declaration of ‘pthread_cond_t’ with type ‘pthread_cond_t’
+   43 | typedef struct { unsigned char regtrace_opaque[48]; } pthread_cond_t;
+      |                                                       ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘slot’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:1015:45: error: ‘gp_slots’ undeclared (first use in this function)
+ 1015 |         __asm__ volatile("" : "=r"(f) : "0"(gp_slots[off / 4]));
+      |                                             ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1015:45: note: each undeclared identifier is reported only once for each function it appears in
+./libimp-t32-v1/src/libimp_t32.recovered.c: At top level:
+./libimp-t32-v1/src/libimp_t32.recovered.c:1118:13: error: ‘str_file’ redeclared as different kind of symbol
+ 1118 | static char str_file[16];
+      |             ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1047:27: note: previous definition of ‘str_file’ with type ‘const char *(void)’
+ 1047 | static inline const char *str_file(void)
+      |                           ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1119:13: error: ‘str_func’ redeclared as different kind of symbol
+ 1119 | static char str_func[16];
+      |             ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1054:27: note: previous definition of ‘str_func’ with type ‘const char *(void)’
+ 1054 | static inline const char *str_func(void)
+      |                           ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1761:8: error: unknown type name ‘logfun_fn_t’; did you mean ‘log_fun_fn_t’?
+ 1761 | static logfun_fn_t p_imp_log_fun;
+      |        ^~~~~~~~~~~
+      |        log_fun_fn_t
+./libimp-t32-v1/src/libimp_t32.recovered.c:1795:8: error: unknown type name ‘imp_log_fun_t’
+ 1795 | static imp_log_fun_t imp_log_fun_ptr;
+      |        ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:3295:8: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘+=’ token
+ 3295 | result += satd4_16x12();
+      |        ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘__do_global_dtors_aux’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:5100:13: error: ‘completed_6500’ undeclared (first use in this function)
+ 5100 |         if (completed_6500)
+      |             ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:5106:16: error: ‘dtor_idx_6502’ undeclared (first use in this function)
+ 5106 |         while (dtor_idx_6502 < n) {
+      |                ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘frame_dummy’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:5122:9: error: ‘__register_frame_info’ undeclared (first use in this function)
+ 5122 |     if (__register_frame_info != 0)
+      |         ^~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:5129:13: error: ‘_Jv_RegisterClasses’ undeclared (first use in this function)
+ 5129 |         if (_Jv_RegisterClasses != 0)
+      |             ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘continuous_dump’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:9602:33: error: ‘head’ undeclared (first use in this function); did you mean ‘read’?
+ 9602 |     uint32_t v0 = *(uint32_t *)&head;
+      |                                 ^~~~
+      |                                 read
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘zrt_get_isp_buf’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:10392:59: error: ‘atoi’ undeclared (first use in this function)
+10392 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)atoi)(s3 + v0); /* jalr target resolved by relocation */
+      |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘request_mempool’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:19623:17: error: invalid use of void expression
+19623 |         fprintf(*stderr, "requestId error, requestId: %d\n", arg1);
+      |                 ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:19631:46: error: invalid use of void expression
+19631 |         fwrite("already request\n", 1, 0x10, *stderr);
+      |                                              ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:19637:17: error: invalid use of void expression
+19637 |         fprintf(*stderr, "malloc error: %d\n", 0xb4);
+      |                 ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:19648:17: error: invalid use of void expression
+19648 |         fprintf(*stderr, "malloc error: %d\n", 0xbf);
+      |                 ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:19654:46: error: invalid use of void expression
+19654 |         fwrite("IMP Alloc error\n", 1, 0x10, *stderr);
+      |                                              ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘module_thread’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:21847:59: error: ‘sched_get_priority_max’ undeclared (first use in this function)
+21847 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)sched_get_priority_max)(2); /* jalr target resolved by relocation */
+      |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:21899:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+21899 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘system_rebasetime’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:23538:27: error: ‘__got_timestamp_base’ undeclared (first use in this function); did you mean ‘timestamp_base’?
+23538 |     *(int32_t *)((char *)&__got_timestamp_base) = timestamp_base;
+      |                           ^~~~~~~~~~~~~~~~~~~~
+      |                           timestamp_base
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘VBMUnlockFrameByVaddr’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:26681:26: error: lvalue required as decrement operand
+26681 |         if (print_cnt_vtv-- == 0) {
+      |                          ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘ivdc_regw’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:31378:21: error: ‘call_pp’ undeclared (first use in this function)
+31378 |         int ret = (*call_pp)();
+      |                     ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:31379:56: error: ‘log_pp’ undeclared (first use in this function); did you mean ‘log_pps’?
+31379 |         (*call_pp)(6, ret, 2, 0, 0, 109, 0, 0, (void *)log_pp);
+      |                                                        ^~~~~~
+      |                                                        log_pps
+./libimp-t32-v1/src/libimp_t32.recovered.c:31383:16: error: ‘mapbase_pp’ undeclared (first use in this function); did you mean ‘mapbase’?
+31383 |     mapbase = *mapbase_pp;
+      |                ^~~~~~~~~~
+      |                mapbase
+./libimp-t32-v1/src/libimp_t32.recovered.c:31385:14: error: ‘fd_pp’ undeclared (first use in this function)
+31385 |         if (*fd_pp != 0) {
+      |              ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘c_log_default’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:35563:9: error: invalid use of void expression
+35563 |     err = *stderr;
+      |         ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:35565:14: error: invalid use of void expression
+35565 |     vfprintf(*stderr, arg3, arg4);
+      |              ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘convert_csp_to_vpu_mode’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:37472:16: error: ‘csp_to_vpu_table’ undeclared (first use in this function)
+37472 |         return csp_to_vpu_table[csp];
+      |                ^~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘private_tlb_map’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:37653:37: error: ‘last_p_index’ undeclared (first use in this function); did you mean ‘last_p_index_ptr’?
+37653 |     int *last_p_index_ptr = (int *)&last_p_index;
+      |                                     ^~~~~~~~~~~~
+      |                                     last_p_index_ptr
+./libimp-t32-v1/src/libimp_t32.recovered.c:37654:31: error: ‘offset’ undeclared (first use in this function)
+37654 |     int *offset_ptr = (int *)&offset;
+      |                               ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:37655:31: error: ‘ptab_s’ undeclared (first use in this function); did you mean ‘ptab_s_ptr’?
+37655 |     int *ptab_s_ptr = (int *)&ptab_s;
+      |                               ^~~~~~
+      |                               ptab_s_ptr
+./libimp-t32-v1/src/libimp_t32.recovered.c:37656:31: error: ‘vtab_s’ undeclared (first use in this function); did you mean ‘vtab_s_ptr’?
+37656 |     int *vtab_s_ptr = (int *)&vtab_s;
+      |                               ^~~~~~
+      |                               vtab_s_ptr
+./libimp-t32-v1/src/libimp_t32.recovered.c:37657:31: error: ‘vtab_p’ undeclared (first use in this function); did you mean ‘vtab_p_ptr’?
+37657 |     int *vtab_p_ptr = (int *)&vtab_p;
+      |                               ^~~~~~
+      |                               vtab_p_ptr
+./libimp-t32-v1/src/libimp_t32.recovered.c:37658:41: error: ‘private_tlb_init’ undeclared (first use in this function); did you mean ‘private_tlb_init_ptr’?
+37658 |     int *private_tlb_init_ptr = (int *)&private_tlb_init;
+      |                                         ^~~~~~~~~~~~~~~~
+      |                                         private_tlb_init_ptr
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘unmark_direct_channel_used’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:40200:59: error: ‘pthread_cond_broadcast’ undeclared (first use in this function); did you mean ‘pthread_cond_timedwait’?
+40200 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_cond_broadcast)(*(uint32_t *)((char *)(gp) + -28904)); /* jalr target resolved by relocation */
+      |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                           pthread_cond_timedwait
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘direct_encode_after_process’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:40566:5: error: cannot convert to a pointer type
+40566 |     mutex = (char *)__got__jz_direct_mutex + result * 0x18;
+      |     ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘hwicodec_pf_h265e_t32v_enc’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:80862:70: error: ‘fputc’ undeclared (first use in this function); did you mean ‘fputs’?
+80862 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)fputc)(123, s0); /* jalr target resolved by relocation */
+      |                                                                      ^~~~~
+      |                                                                      fputs
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i264e_sps_init’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:90208:59: error: ‘logf’ undeclared (first use in this function); did you mean ‘log_fn’?
+90208 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)logf)(a0); /* jalr target resolved by relocation */
+      |                                                           ^~~~
+      |                                                           log_fn
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i264e_threadpool_init’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:94346:59: error: ‘pthread_cond_broadcast’ undeclared (first use in this function); did you mean ‘pthread_cond_timedwait’?
+94346 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_cond_broadcast)(s0 + 200); /* jalr target resolved by relocation */
+      |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                           pthread_cond_timedwait
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i264e_threadpool_delete’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:94751:59: error: ‘pthread_cond_broadcast’ undeclared (first use in this function); did you mean ‘pthread_cond_timedwait’?
+94751 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_cond_broadcast)(s1 + 200); /* jalr target resolved by relocation */
+      |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+      |                                                           pthread_cond_timedwait
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i264e_slice_write_end’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:105020:59: error: ‘pthread_cond_broadcast’ undeclared (first use in this function); did you mean ‘pthread_cond_timedwait’?
+105020 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_cond_broadcast)(s0 + 960); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                           pthread_cond_timedwait
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i264e_get_bitstream_cleanup_route’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:113228:26: error: ‘i264e_unlock_route’ undeclared (first use in this function)
+113228 |     unlock_fn_t unlock = i264e_unlock_route;
+       |                          ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i264e_release_bitstream’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:113398:59: error: ‘pthread_cond_broadcast’ undeclared (first use in this function); did you mean ‘pthread_cond_timedwait’?
+113398 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_cond_broadcast)(s0 + 912); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                           pthread_cond_timedwait
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i264e_get_param’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:113454:40: error: ‘jump_table_1c59e0’ undeclared (first use in this function); did you mean ‘jump_table_d5850’?
+113454 |     table_base = (uint32_t *)((char *)&jump_table_1c59e0 + (idx << 2));
+       |                                        ^~~~~~~~~~~~~~~~~
+       |                                        jump_table_d5850
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘i265e_flush_bitstream’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:120241:70: error: ‘CKWorkTaskPool_resultRelease’ undeclared (first use in this function); did you mean ‘CKWorkTaskPool_resultGet’?
+120241 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)CKWorkTaskPool_resultRelease)(*(uint32_t *)((char *)(s0) + 3352), local_18); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      CKWorkTaskPool_resultGet
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265e_destroy’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:121084:59: error: ‘CKWorkTaskPool_destroy’ undeclared (first use in this function); did you mean ‘CKWorkTask_destroy’?
+121084 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKWorkTaskPool_destroy)(*(uint32_t *)((char *)(s0) + 3352)); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                           CKWorkTask_destroy
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265e_create’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:121834:59: error: ‘CKWorkTaskPool_init’ undeclared (first use in this function); did you mean ‘CKWorkTask_init’?
+121834 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKWorkTaskPool_init)(v0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~
+       |                                                           CKWorkTask_init
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘codec_io_init’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:123584:22: error: ‘codec_io_privinit_slot’ undeclared (first use in this function)
+123584 |     privinit_fn fn = codec_io_privinit_slot;
+       |                      ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘codec_release_vbinfo’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:124812:16: error: void value not ignored as it ought to be
+124812 |         return hwicodec_release_vbinfo(*(int32_t *)((char *)arg1 + 0xd3c),
+       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+124813 |                                        *(int32_t *)((char *)arg1 + 0xd40));
+       |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_ReconfigIdrFrame’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:128518:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+128518 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:128932:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+128932 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_setRoi’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:129443:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+129443 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:129468:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+129468 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_getRoi’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:129610:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+129610 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:129615:70: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+129615 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)CKLock_release)(s2, s1 + (((*(uint8_t *)((char *)(s0) + 1)) << 3) + (*(uint8_t *)((char *)(s0) + 1)) + 272)); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~
+       |                                                                      CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_setRc’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:129678:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+129678 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:129716:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+129716 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_getRc’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:130159:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+130159 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:130232:70: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+130232 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)CKLock_release)(s2, a1); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~
+       |                                                                      CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_setHskip’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:130446:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+130446 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:130494:92: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+130494 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)CKLock_release)(s1, a1, a2, a3); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~~~~~~~~~
+       |                                                                                            CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_getHskip’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:130551:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+130551 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:130586:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+130586 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(s2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_getQqgmode’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:130868:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+130868 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:130873:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+130873 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(s1); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_setRencMult’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:130912:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+130912 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:130917:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+130917 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_getSrdCfg’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:131002:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+131002 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:131008:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+131008 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(s2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_setQpgAi’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:131144:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+131144 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:131177:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+131177 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_setVui’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:131250:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+131250 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:131332:92: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+131332 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)CKLock_release)(s1, a1, a2, a3); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~~~~~~~~~
+       |                                                                                            CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eReconfig_getVui’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:131719:59: error: ‘CKLock_acquire’ undeclared (first use in this function)
+131719 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_acquire)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:131770:59: error: ‘CKLock_release’ undeclared (first use in this function); did you mean ‘CKLock_create’?
+131770 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_release)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~
+       |                                                           CKLock_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: At top level:
+./libimp-t32-v1/src/libimp_t32.recovered.c:132889:9: error: conflicting types for ‘SyntaxElementWriter_writeFlag’; have ‘int32_t(int32_t *, char)’ {aka ‘int(int *, char)’}
+132889 | int32_t SyntaxElementWriter_writeFlag(int32_t *arg1, char arg2)
+       |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:132890:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+132890 | {
+       | ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:2598:5: note: previous declaration of ‘SyntaxElementWriter_writeFlag’ with type ‘int()’
+ 2598 | int SyntaxElementWriter_writeFlag();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘Entropy_codeVPS’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:133442:59: error: ‘random’ undeclared (first use in this function)
+133442 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)random)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘I265eSlice_computeRPS’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:138376:26: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘regtrace_arg1’
+138376 | void *slice_ /* slice */ regtrace_arg1;
+       |                          ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:138377:22: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘regtrace_arg2’
+138377 | void *enc_ /* enc */ regtrace_arg2;
+       |                      ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:138378:22: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘regtrace_arg3’
+138378 | void *cfg_ /* cfg */ regtrace_arg3;
+       |                      ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:138381:33: error: ‘slice_’ undeclared (first use in this function); did you mean ‘slice’?
+138381 |     uint8_t *slice = (uint8_t *)slice_;
+       |                                 ^~~~~~
+       |                                 slice
+./libimp-t32-v1/src/libimp_t32.recovered.c:138382:43: error: ‘enc_’ undeclared (first use in this function)
+138382 |     void **rpsList = (void **)((uint8_t *)enc_ + 8960);
+       |                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:138384:57: error: ‘cfg_’ undeclared (first use in this function)
+138384 |     int32_t picTypeMask = 1 << (*(int32_t *)((uint8_t *)cfg_ + 0x28) & 0x1f);
+       |                                                         ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: At top level:
+./libimp-t32-v1/src/libimp_t32.recovered.c:144719:1: error: conflicting types for ‘filterPixelToShort_8x4’; have ‘void(unsigned char *, int,  short int *, int)’
+144719 | filterPixelToShort_8x4( unsigned char *in, int in_stride,
+       | ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:2737:5: note: previous declaration of ‘filterPixelToShort_8x4’ with type ‘int()’
+ 2737 | int filterPixelToShort_8x4();
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_horiz_pp_8_24x32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:147927:23: error: ‘LUMA_FILTER_BASE’ undeclared (first use in this function)
+147927 |     int16_t *filter = LUMA_FILTER_BASE +
+       |                       ^~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:147928:37: error: ‘LUMA_FILTER_ROW_HALFWORDS’ undeclared (first use in this function)
+147928 |                       (filter_idx * LUMA_FILTER_ROW_HALFWORDS);
+       |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_horiz_pp_4_16x24’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:151203:22: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+151203 |     const short *f = CHROMA_FILTER_BASE + (filter_idx << 2);
+       |                      ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_horiz_ps_4_16x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:154626:49: error: ‘CHROMA_FILTER_ADDR’ undeclared (first use in this function)
+154626 |         int16_t *filter = (int16_t *)(uintptr_t)CHROMA_FILTER_ADDR + (arg5 << 3);
+       |                                                 ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_horiz_ps_4_32x8’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:155496:46: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+155496 |         const short *filter = (const short *)CHROMA_FILTER_BASE + (arg5 << 3);
+       |                                              ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_horiz_ps_4_48x64’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:156812:34: error: ‘CHROMA_FILTER_GOT’ undeclared (first use in this function)
+156812 |         *(const short * const *)(CHROMA_FILTER_GOT + CHROMA_FILTER_OFF)
+       |                                  ^~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:156812:54: error: ‘CHROMA_FILTER_OFF’ undeclared (first use in this function)
+156812 |         *(const short * const *)(CHROMA_FILTER_GOT + CHROMA_FILTER_OFF)
+       |                                                      ^~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_pp_8_8x32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:159278:28: error: ‘G_LUMA_FILTER_GOT_SLOT’ undeclared (first use in this function)
+159278 |         int16_t *filter = *G_LUMA_FILTER_GOT_SLOT;
+       |                            ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_pp_8_64x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:160016:29: error: ‘LUMA_FILTER_BANK_BASE’ undeclared (first use in this function)
+160016 |     const int16_t *filter = LUMA_FILTER_BANK_BASE + (phase << 3);
+       |                             ^~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_pp_4_4x4’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:160316:29: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+160316 |     const int16_t *filter = CHROMA_FILTER_BASE + (arg5 << 2);
+       |                             ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_pp_4_24x32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:162574:29: error: ‘CHROMA_FILTER_TABLE’ undeclared (first use in this function)
+162574 |     const int16_t *filter = CHROMA_FILTER_TABLE + (arg5 << 3);
+       |                             ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_pp_4_64x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:164268:31: error: ‘G_CHROMAFILTER_ADDR’ undeclared (first use in this function)
+164268 |     short *filter = (short *)(G_CHROMAFILTER_ADDR + (idx << 3));
+       |                               ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ps_4_8x6’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:167956:18: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+167956 |                 (CHROMA_FILTER_BASE + (arg5 << 2));
+       |                  ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ps_4_8x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:168451:50: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+168451 |         const int16_t *coeff = (const int16_t *)(CHROMA_FILTER_BASE +
+       |                                                  ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ps_4_32x24’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:169110:21: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+169110 |     int16_t *coef = CHROMA_FILTER_BASE + (arg5 << 2);
+       |                     ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ps_4_24x32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:169159:29: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+169159 |     const int16_t *filter = CHROMA_FILTER_BASE + (arg5 << 2);
+       |                             ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ps_4_2x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:169563:32: error: ‘CHROMA_FILTER_BASE’ undeclared (first use in this function)
+169563 |     volatile int16_t *filter = CHROMA_FILTER_BASE + (arg5 << 3);
+       |                                ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_sp_8_32x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:172800:29: error: ‘luma_filter’ undeclared (first use in this function); did you mean ‘g_lumaFilter’?
+172800 |     const int16_t *filter = luma_filter + (frac << 4);
+       |                             ^~~~~~~~~~~
+       |                             g_lumaFilter
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_sp_4_8x4’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:175035:33: error: ‘interp_chroma_filter_base’ undeclared (first use in this function)
+175035 |         const int16_t *filter = interp_chroma_filter_base + (arg5 << 2);
+       |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_sp_4_16x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:175815:49: error: ‘CHROMA_FILTER_ADDR’ undeclared (first use in this function)
+175815 |         int16_t *chroma = (int16_t *)(uintptr_t)CHROMA_FILTER_ADDR + (arg5 << 3);
+       |                                                 ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_sp_4_12x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:176104:29: error: ‘G_CHROMA_FILTER’ undeclared (first use in this function)
+176104 |     const int16_t *filter = G_CHROMA_FILTER + (arg5 << 3);
+       |                             ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_sp_4_64x64’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:178360:61: error: ‘__got_g_chromaFilter’ undeclared (first use in this function); did you mean ‘__got_g_lumaFilter’?
+178360 |     short *const *filter_slot = (short *const *)(uintptr_t)&__got_g_chromaFilter;
+       |                                                             ^~~~~~~~~~~~~~~~~~~~
+       |                                                             __got_g_lumaFilter
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_sp_4_64x32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:178419:54: error: ‘GOT_BASE’ undeclared (first use in this function)
+178419 |     const short *const *got = (const short *const *)(GOT_BASE + GOT_DELTA);
+       |                                                      ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:178419:65: error: ‘GOT_DELTA’ undeclared (first use in this function)
+178419 |     const short *const *got = (const short *const *)(GOT_BASE + GOT_DELTA);
+       |                                                                 ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:178420:31: error: ‘CHROMA_FILTER_GOT_OFF’ undeclared (first use in this function)
+178420 |     const short *filter = got[CHROMA_FILTER_GOT_OFF / 4] + (arg5 << 2);
+       |                               ^~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_sp_4_64x48’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:178485:42: error: ‘G_CHROMA_FILTER_ADDR’ undeclared (first use in this function)
+178485 |     int16_t (*base)[4] = (int16_t (*)[4])G_CHROMA_FILTER_ADDR;
+       |                                          ^~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ss_4_16x32’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:184085:22: error: ‘G_CHROMAFILTER_SLOT’ undeclared (first use in this function)
+184085 |     short *filter = *G_CHROMAFILTER_SLOT;
+       |                      ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ss_4_16x24’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:184648:30: error: ‘CHROMA_FILTER_GOT_SLOT’ undeclared (first use in this function)
+184648 |     const int16_t *filter = *CHROMA_FILTER_GOT_SLOT + (arg5 << 2);
+       |                              ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ss_4_32x48’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:185047:27: error: ‘G_CHROMA_FILTER’ undeclared (first use in this function)
+185047 |     const int16_t *coef = G_CHROMA_FILTER + (arg5 << 2);
+       |                           ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘interp_vert_ss_4_64x16’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:185521:21: error: ‘CHROMA_FILTER_TABLE’ undeclared (first use in this function)
+185521 |     int16_t *coef = CHROMA_FILTER_TABLE + (arg5 << 2);
+       |                     ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: At top level:
+./libimp-t32-v1/src/libimp_t32.recovered.c:194554:8: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘+=’ token
+194554 | result += satd_4x4(regtrace_arg1, regtrace_arg2, regtrace_arg3, regtrace_arg4)
+       |        ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:194556:1: error: unknown type name ‘arg2’
+194556 | arg2 regtrace_arg2;
+       | ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:194557:1: error: unknown type name ‘fp_1’
+194557 | fp_1 regtrace_arg3;
+       | ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:194558:1: error: unknown type name ‘arg4’
+194558 | arg4 regtrace_arg4;
+       | ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:194559:1: error: expected identifier or ‘(’ before ‘{’ token
+194559 | {
+       | ^
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘extendPicBorder’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:209210:50: error: ‘__got_primitives’ undeclared (first use in this function); did you mean ‘__got_printf’?
+209210 |     result = (*(int32_t (*)(void))(*(uint32_t *)&__got_primitives + 0xb64))();
+       |                                                  ^~~~~~~~~~~~~~~~
+       |                                                  __got_printf
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘VideoInputFileNv12_openFile’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:216606:92: error: ‘stat64’ undeclared (first use in this function); did you mean ‘stat’?
+216606 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)stat64)(*(uint32_t *)((char *)(*(uint32_t *)((char *)(s6) + 0)) + 36), &local_20, *(uint32_t *)((char *)(*(uint32_t *)((char *)(s6) + 0)) + 32), *(uint32_t *)((char *)(*(uint32_t *)((char *)(s6) + 0)) + 28)); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+       |                                                                                            stat
+./libimp-t32-v1/src/libimp_t32.recovered.c:216642:92: error: ‘lseek64’ undeclared (first use in this function)
+216642 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)lseek64)(v0, (int32_t)(*(uint32_t *)((char *)(s6) + 24)) >> 31, *(uint32_t *)((char *)(s6) + 24), ((int32_t)(*(uint32_t *)((char *)(s6) + 24)) >> 31) * (*(uint32_t *)((char *)(s6) + 36)) + a3); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘readFrameProcess’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:217191:59: error: ‘CKQueue_getQueueHead’ undeclared (first use in this function); did you mean ‘CKWorkQueue_getQueueHead’?
+217191 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKQueue_getQueueHead)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~
+       |                                                           CKWorkQueue_getQueueHead
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘multiReadFrameProcess’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:217454:59: error: ‘sched_get_priority_max’ undeclared (first use in this function)
+217454 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)sched_get_priority_max)(2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:217507:92: error: ‘ReadTaskPool_workReceive’ undeclared (first use in this function); did you mean ‘CKWorkTaskPool_workReceive’?
+217507 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)ReadTaskPool_workReceive)(local_1c8, s0, s3 - 32304, local_1c8); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~
+       |                                                                                            CKWorkTaskPool_workReceive
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘VideoInputThread_openFile’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:217919:70: error: ‘ReadTaskPool_taskQueue’ undeclared (first use in this function); did you mean ‘CKWorkTaskPool_taskQueue’?
+217919 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)ReadTaskPool_taskQueue)(*(uint32_t *)((char *)(s1) + 76), s0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      CKWorkTaskPool_taskQueue
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘VideoInputThread_releaseFrame’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:218107:70: error: ‘ReadTaskPool_resultRelease’ undeclared (first use in this function)
+218107 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)ReadTaskPool_resultRelease)(*(uint32_t *)((char *)(a0) + 76), a3); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘VideoInputThread_flushFrame’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:218166:59: error: ‘ReadTaskPool_leftTaskCnt’ undeclared (first use in this function); did you mean ‘CKWorkTaskPool_leftTaskCnt’?
+218166 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)ReadTaskPool_leftTaskCnt)(*(uint32_t *)((char *)(s0) + 76)); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~~~
+       |                                                           CKWorkTaskPool_leftTaskCnt
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘bindTasktoThread’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:218587:59: error: ‘sched_get_priority_max’ undeclared (first use in this function)
+218587 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)sched_get_priority_max)(2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:218640:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+218640 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(1, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘CKWorkBond_unbondTaskToThreadPool’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:218765:59: error: ‘CKWorkTaskPool_waitForExit’ undeclared (first use in this function); did you mean ‘CKWorkTaskPool_workGet’?
+218765 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKWorkTaskPool_waitForExit)(*(uint32_t *)((char *)(a0) + 0)); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+       |                                                           CKWorkTaskPool_workGet
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘CKScopedLock_create’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:219379:59: error: ‘CKLock_CKAcquire’ undeclared (first use in this function)
+219379 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKLock_CKAcquire)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘CKThreadSafeInteger_incr_1’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:219425:59: error: ‘pthread_cond_broadcast’ undeclared (first use in this function); did you mean ‘pthread_cond_timedwait’?
+219425 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_cond_broadcast)(s0 + 24); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                           pthread_cond_timedwait
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘CKThreadSafeInteger_decr_1’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:219466:59: error: ‘pthread_cond_broadcast’ undeclared (first use in this function); did you mean ‘pthread_cond_timedwait’?
+219466 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_cond_broadcast)(s0 + 24); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                           pthread_cond_timedwait
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘CKWorkThread_work’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:220714:81: error: ‘CKEvent_trigger’ undeclared (first use in this function); did you mean ‘CKEvent_create’?
+220714 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)CKEvent_trigger)(a0 + 8, a1, a2); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~~~~~~~~~~
+       |                                                                                 CKEvent_create
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘CKWorkThread_workThreadMain’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:220974:59: error: ‘CKEvent_wait’ undeclared (first use in this function); did you mean ‘CKEvent_create’?
+220974 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)CKEvent_wait)(s1); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~
+       |                                                           CKEvent_create
+./libimp-t32-v1/src/libimp_t32.recovered.c:220978:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+220978 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(1, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:221018:70: error: ‘CKWorkThreadPool_workRelease’ undeclared (first use in this function); did you mean ‘CKWorkTaskPool_workRelease’?
+221018 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)CKWorkThreadPool_workRelease)(v0, s0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      CKWorkTaskPool_workRelease
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘workThreadShim’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:221052:59: error: ‘sched_get_priority_max’ undeclared (first use in this function)
+221052 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)sched_get_priority_max)(2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘__jz_alloc_msg_process’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:223929:70: error: ‘msgget’ undeclared (first use in this function)
+223929 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)msgget)(305397760 + 22136, 436); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:223936:81: error: ‘msgctl’ undeclared (first use in this function)
+223936 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgctl)(v0, 0, 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:223989:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+223989 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:223994:92: error: ‘msgrcv’ undeclared (first use in this function)
+223994 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgrcv)(s1, s7, 24, 2); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:224040:81: error: ‘msgsnd’ undeclared (first use in this function)
+224040 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgsnd)(s1, s7, 24); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:224114:59: error: ‘IMP_Encoder_VbmV2P’ undeclared (first use in this function); did you mean ‘IMP_Encoder_VbmFree’?
+224114 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)IMP_Encoder_VbmV2P)(v0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~
+       |                                                           IMP_Encoder_VbmFree
+./libimp-t32-v1/src/libimp_t32.recovered.c:224157:59: error: ‘IMP_Encoder_VbmP2V’ undeclared (first use in this function); did you mean ‘IMP_Encoder_VbmFree’?
+224157 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)IMP_Encoder_VbmP2V)(local_70); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~
+       |                                                           IMP_Encoder_VbmFree
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘__jz_alloc_CheckPid’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:224343:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+224343 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:224386:59: error: ‘IMP_Encoder_VbmP2V’ undeclared (first use in this function); did you mean ‘IMP_Encoder_VbmFree’?
+224386 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)IMP_Encoder_VbmP2V)(*(uint32_t *)((char *)(s0) + 4)); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~
+       |                                                           IMP_Encoder_VbmFree
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘__jz_enc_msg_process’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:224535:70: error: ‘msgget’ undeclared (first use in this function)
+224535 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)msgget)(612761600 + 4951, 436); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:224542:81: error: ‘msgctl’ undeclared (first use in this function)
+224542 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgctl)(v0, 0, 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:224637:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+224637 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:224642:92: error: ‘msgrcv’ undeclared (first use in this function)
+224642 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgrcv)(s1, s3, 172, 4); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:224704:92: error: ‘msgsnd’ undeclared (first use in this function)
+224704 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgsnd)(s1, s3, 172, 0); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:224957:59: error: ‘IMP_Encoder_VbmP2V’ undeclared (first use in this function); did you mean ‘IMP_Encoder_VbmFree’?
+224957 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)IMP_Encoder_VbmP2V)(local_c8); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~
+       |                                                           IMP_Encoder_VbmFree
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘__jz_inputJpege_msg_process’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:225216:70: error: ‘msgget’ undeclared (first use in this function)
+225216 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)msgget)(305463296 + 17989, 436); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:225223:81: error: ‘msgctl’ undeclared (first use in this function)
+225223 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgctl)(v0, 0, 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:225275:92: error: ‘msgsnd’ undeclared (first use in this function)
+225275 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgsnd)(s0, s1, 28, 0); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:225286:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+225286 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:225291:92: error: ‘msgrcv’ undeclared (first use in this function)
+225291 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)msgrcv)(s0, s1, 28, 6); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:225299:59: error: ‘IMP_Encoder_VbmP2V’ undeclared (first use in this function); did you mean ‘IMP_Encoder_VbmFree’?
+225299 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)IMP_Encoder_VbmP2V)(local_78); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~
+       |                                                           IMP_Encoder_VbmFree
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘update_frmstrm’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:229637:59: error: ‘sched_get_priority_max’ undeclared (first use in this function)
+229637 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)sched_get_priority_max)(2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:229859:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+229859 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(1, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘ivdc_jpege_process’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:232100:59: error: ‘sched_get_priority_max’ undeclared (first use in this function)
+232100 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)sched_get_priority_max)(2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:232139:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+232139 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘EncoderInit’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:233284:59: error: ‘i264e_get_rc_version’ undeclared (first use in this function)
+233284 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)i264e_get_rc_version)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:233300:59: error: ‘i265e_get_rc_version’ undeclared (first use in this function)
+233300 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)i265e_get_rc_version)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘encoder_suspend’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:234306:59: error: ‘pthread_mutex_trylock’ undeclared (first use in this function); did you mean ‘pthread_mutex_unlock’?
+234306 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_mutex_trylock)(s1); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~
+       |                                                           pthread_mutex_unlock
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_Encoder_StopRecvPic’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:239283:59: error: ‘pthread_mutex_trylock’ undeclared (first use in this function); did you mean ‘pthread_mutex_unlock’?
+239283 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_mutex_trylock)(s3); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~
+       |                                                           pthread_mutex_unlock
+./libimp-t32-v1/src/libimp_t32.recovered.c:239423:59: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+239423 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_setcancelstate)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                           pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_Encoder_FlushStream’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:240372:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+240372 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(1, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘on_encoder_group_data_update’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:257875:70: error: ‘__jz_video_vbm_virt_to_phys’ undeclared (first use in this function); did you mean ‘video_vbm_virt_to_phys’?
+257875 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)__jz_video_vbm_virt_to_phys)(*(uint32_t *)((char *)(s6) + 604), a1); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      video_vbm_virt_to_phys
+./libimp-t32-v1/src/libimp_t32.recovered.c: At top level:
+./libimp-t32-v1/src/libimp_t32.recovered.c:285864:35: error: conflicting types for ‘sub_faf9c’; have ‘int32_t(void *, float,  float)’ {aka ‘int(void *, float,  float)’}
+285864 | __attribute__((noinline)) int32_t sub_faf9c(void *arg1, float arg2, float arg3)
+       |                                   ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:285865:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+285865 | {
+       | ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:3990:5: note: previous declaration of ‘sub_faf9c’ with type ‘int()’
+ 3990 | int sub_faf9c();
+      |     ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:285873:32: error: conflicting types for ‘sub_fafb4’; have ‘int32_t(void *, int32_t,  float,  float)’ {aka ‘int(void *, int,  float,  float)’}
+285873 | __attribute__((naked)) int32_t sub_fafb4(void *arg1, int32_t arg2, float arg3, float arg4)
+       |                                ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:285874:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+285874 | {
+       | ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:3991:5: note: previous declaration of ‘sub_fafb4’ with type ‘int()’
+ 3991 | int sub_fafb4();
+      |     ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:286194:5: error: conflicting types for ‘sub_fb174’; have ‘int(void *, int,  int,  int,  void *, int,  int,  int,  int,  int,  int,  double,  double,  float,  int,  short int *, int,  void *, int,  float *, int,  int,  int,  int,  int,  int,  int,  int,  int,  double,  double,  double,  double,  double,  double,  int *)’
+286194 | int sub_fb174(void *arg1, int arg2, int arg3, int arg4, void *arg5,
+       |     ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:286202:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+286202 | {
+       | ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:3998:5: note: previous declaration of ‘sub_fb174’ with type ‘int()’
+ 3998 | int sub_fb174();
+      |     ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_fb928’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:287101:32: error: ‘ldc_cb_a’ undeclared (first use in this function)
+287101 |                         (void)&ldc_cb_a;
+       |                                ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:287102:24: error: ‘ldc_cb_b’ undeclared (first use in this function)
+287102 |                 (void)&ldc_cb_b;
+       |                        ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_fbc44’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:287406:54: error: ‘LUT_OFF’ undeclared (first use in this function)
+287406 |         lut = *(const float *)((const char *)arg14 + LUT_OFF);
+       |                                                      ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘JZ_ISP_LDC_LoadLutBin_1’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:292560:81: error: ‘fseek’ undeclared (first use in this function)
+292560 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseek)(v0, 0, 2); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:292564:59: error: ‘ftell’ undeclared (first use in this function)
+292564 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)ftell)(s2); /* jalr target resolved by relocation */
+       |                                                           ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘JZ_ISP_BinCheck_isra_0’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:293876:81: error: ‘fseeko’ undeclared (first use in this function)
+293876 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseeko)(s0, 8, 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMPISP_API_Save’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:295034:70: error: ‘fputc’ undeclared (first use in this function); did you mean ‘fputs’?
+295034 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)fputc)(10, s0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~
+       |                                                                      fputs
+./libimp-t32-v1/src/libimp_t32.recovered.c:295064:70: error: ‘__fputc_unlocked’ undeclared (first use in this function)
+295064 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)__fputc_unlocked)(10, s0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘riscv_mem_alloc’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:295542:9: error: invalid type argument of unary ‘*’ (have ‘uintptr_t’ {aka ‘unsigned int’})
+295542 |     if (*gISPdev == 1) {
+       |         ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_ISP_Close’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:296292:59: error: ‘func_deinit’ undeclared (first use in this function); did you mean ‘func_init’?
+296292 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)func_deinit)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~
+       |                                                           func_init
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘JZ_ISP_BinUpdate’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:296868:81: error: ‘fseeko’ undeclared (first use in this function)
+296868 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseeko)(v0, 0, 2); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:296872:59: error: ‘ftello’ undeclared (first use in this function)
+296872 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)ftello)(s5); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:296877:59: error: ‘rewind’ undeclared (first use in this function)
+296877 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)rewind)(s5); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_ISP_DisableTuning’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:299256:33: error: ‘g_isp_deamon_mutex’ undeclared (first use in this function)
+299256 |     pthread_mutex_lock((void *)&g_isp_deamon_mutex);
+       |                                 ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:299258:42: error: ‘g_isp_deamon_init’ undeclared (first use in this function); did you mean ‘deamon_init’?
+299258 |     uint32_t deamon_init = *(uint32_t *)&g_isp_deamon_init;
+       |                                          ^~~~~~~~~~~~~~~~~
+       |                                          deamon_init
+./libimp-t32-v1/src/libimp_t32.recovered.c:299260:46: error: ‘g_isp_deamon_info’ undeclared (first use in this function); did you mean ‘deamon_info’?
+299260 |         uint32_t deamon_info = *(uint32_t *)&g_isp_deamon_info;
+       |                                              ^~~~~~~~~~~~~~~~~
+       |                                              deamon_info
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_ISP_SetAeAlgoFunc’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:304733:5: error: unknown type name ‘imp_log_fun_t’; did you mean ‘bm_log_fn’?
+304733 |     imp_log_fun_t log_fun;
+       |     ^~~~~~~~~~~~~
+       |     bm_log_fn
+./libimp-t32-v1/src/libimp_t32.recovered.c:304748:9: error: called object ‘log_fun’ is not a function or function pointer
+304748 |         log_fun(6, get_option(), 2, "IMP-ISP",
+       |         ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:304733:19: note: declared here
+304733 |     imp_log_fun_t log_fun;
+       |                   ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:304756:9: error: called object ‘log_fun’ is not a function or function pointer
+304756 |         log_fun(6, get_option(), 2, "IMP-ISP",
+       |         ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:304733:19: note: declared here
+304733 |     imp_log_fun_t log_fun;
+       |                   ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:304778:5: error: called object ‘log_fun’ is not a function or function pointer
+304778 |     log_fun(5, get_option(), 2, "IMP-ISP",
+       |     ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:304733:19: note: declared here
+304733 |     imp_log_fun_t log_fun;
+       |                   ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:304782:5: error: called object ‘log_fun’ is not a function or function pointer
+304782 |     log_fun(5, get_option(), 2, "IMP-ISP",
+       |     ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:304733:19: note: declared here
+304733 |     imp_log_fun_t log_fun;
+       |                   ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_ISP_LDC_GetAttr’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:341311:46: error: ‘ISP_TS_FILE’ undeclared (first use in this function)
+341311 |         IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1567,
+       |                                              ^~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:341312:13: error: ‘ISP_TS_FNAME’ undeclared (first use in this function)
+341312 |             ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
+       |             ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:341312:27: error: ‘ISP_TS_WARN’ undeclared (first use in this function)
+341312 |             ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
+       |                           ^~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:341314:27: error: ‘ISP_TS_DEPR’ undeclared (first use in this function)
+341314 |             ISP_TS_FNAME, ISP_TS_DEPR);
+       |                           ^~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘JZ_ISP_LDC_online_Get_LUT’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:353441:9: error: invalid type argument of unary ‘*’ (have ‘uintptr_t’ {aka ‘unsigned int’})
+353441 |     if (*gISPdev == 0) {
+       |         ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘frame_pooling_thread’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:354514:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+354514 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:354522:70: error: ‘pthread_setcanceltype’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+354522 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcanceltype)(1, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘on_framesource_group_data_update’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:358143:81: error: ‘fseek’ undeclared (first use in this function)
+358143 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseek)(v0, 0, 2); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:358147:59: error: ‘ftell’ undeclared (first use in this function)
+358147 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)ftell)(local_114); /* jalr target resolved by relocation */
+       |                                                           ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tree_travel’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:366157:15: error: ‘got_pos_info’ undeclared (first use in this function)
+366157 |         ent = got_pos_info + point_cnt;
+       |               ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:366157:30: error: ‘point_cnt’ undeclared (first use in this function)
+366157 |         ent = got_pos_info + point_cnt;
+       |                              ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:366159:18: error: ‘point_x’ undeclared (first use in this function)
+366159 |         ent->x = point_x;
+       |                  ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:366160:18: error: ‘point_y’ undeclared (first use in this function)
+366160 |         ent->y = point_y;
+       |                  ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘func_socket_server_init’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:372838:81: error: ‘socket’ undeclared (first use in this function)
+372838 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)socket)(2, 2, 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:372853:92: error: ‘setsockopt’ undeclared (first use in this function)
+372853 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)setsockopt)(v0, 65535, 4, &local_38); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:372868:59: error: ‘inet_addr’ undeclared (first use in this function)
+372868 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)inet_addr)(s4); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:372873:81: error: ‘bind’ undeclared (first use in this function)
+372873 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)bind)(*(uint32_t *)((char *)(s0) + 0), &local_20, 16); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:372880:70: error: ‘listen’ undeclared (first use in this function)
+372880 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)listen)(*(uint32_t *)((char *)(s0) + 0), 10); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘func_get_local_ip_ipv4’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:372977:19: error: ‘__got_ipnum’ undeclared (first use in this function)
+372977 |     *(uint32_t *)&__got_ipnum = 0;
+       |                   ^~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_poll_intp’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:373251:92: error: ‘select’ undeclared (first use in this function)
+373251 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)select)(a0 + 1, s7, 0, 0); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘ComSockRecv’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:373412:59: error: ‘recv’ undeclared (first use in this function)
+373412 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)recv)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:373462:59: error: ‘getpid’ undeclared (first use in this function); did you mean ‘mygettid’?
+373462 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)getpid)(a0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~
+       |                                                           mygettid
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘func_socket_check_version’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:373613:59: error: ‘atoi’ undeclared (first use in this function)
+373613 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)atoi)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘func_socket_recv_data’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:373917:92: error: ‘send’ undeclared (first use in this function)
+373917 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)send)(s1, s5, 1, 0); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:373953:59: error: ‘fflush’ undeclared (first use in this function); did you mean ‘bs_flush’?
+373953 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)fflush)(*(uint32_t *)((char *)(*(uint32_t *)((char *)(gp) + -30656)) + 0)); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~
+       |                                                           bs_flush
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘func_socker_server_process’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:374530:59: error: ‘pthread_attr_init’ undeclared (first use in this function); did you mean ‘pthread_cond_init’?
+374530 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)pthread_attr_init)(&local_18); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~~~~~~~~~~~~
+       |                                                           pthread_cond_init
+./libimp-t32-v1/src/libimp_t32.recovered.c:374534:70: error: ‘pthread_attr_setdetachstate’ undeclared (first use in this function)
+374534 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_attr_setdetachstate)(s1, 1); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:374563:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+374563 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:374567:70: error: ‘pthread_setcanceltype’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+374567 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcanceltype)(0, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c:374571:81: error: ‘accept’ undeclared (first use in this function); did you mean ‘access’?
+374571 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)accept)(*(uint32_t *)((char *)(s3) + 0), 0, 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+       |                                                                                 access
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘func_usb_check_version’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:375655:59: error: ‘atoi’ undeclared (first use in this function)
+375655 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)atoi)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_usb_ctrl_event_process’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:376341:92: error: ‘select’ undeclared (first use in this function)
+376341 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)select)(s3, s6, 0, 0); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_get_nv12’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:376575:70: error: ‘send’ undeclared (first use in this function)
+376575 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)send)(s2, *(uint32_t *)((char *)(v0) + 28)); /* jalr target resolved by relocation */
+       |                                                                      ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_get_bin’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:376642:92: error: ‘send’ undeclared (first use in this function)
+376642 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)send)(s3, *(uint32_t *)((char *)(v0) + 128), s1, 0); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_version_check_isp’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:376687:36: error: ‘__got_ispFd’ undeclared (first use in this function); did you mean ‘__gfp_ispFd’?
+376687 |         int *__gfp_ispFd = (int *)&__got_ispFd;
+       |                                    ^~~~~~~~~~~
+       |                                    __gfp_ispFd
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_set_raw_cfg_info’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:376734:59: error: ‘system’ undeclared (first use in this function)
+376734 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)system)(s1); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_top_get_raw’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:376962:59: error: ‘system’ undeclared (first use in this function)
+376962 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)system)((*(uint32_t *)((char *)(gp) + -32696)) - 1776); /* jalr target resolved by relocation */
+       |                                                           ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘tisp_get_raw’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:377441:92: error: ‘send’ undeclared (first use in this function)
+377441 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)send)(s2, local_38, local_30 * v0, 0); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_AI_EnableAlgo’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:394348:59: error: ‘atoi’ undeclared (first use in this function)
+394348 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)atoi)((*(uint32_t *)((char *)(gp) + -32636)) + 22352); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_AI_SetGain’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:395288:23: error: ‘IMP_AI_MAX_DEV_NUM’ undeclared (first use in this function)
+395288 |         if (ai_dev >= IMP_AI_MAX_DEV_NUM) {
+       |                       ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:395301:31: error: ‘IMP_AI_MAX_CHN_NUM’ undeclared (first use in this function)
+395301 |         ai = aiDev + ai_dev * IMP_AI_MAX_CHN_NUM;
+       |                               ^~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:395317:63: error: ‘IMP_AI_CHN_GAIN_OFF’ undeclared (first use in this function)
+395317 |         *(int *)((char *)ai + (ai_chn << 7) + (ai_chn << 9) + IMP_AI_CHN_GAIN_OFF) = gain;
+       |                                                               ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_AI_GetDigitalGain’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:395445:5: error: unknown type name ‘log_fun_t’; did you mean ‘log_fn’?
+395445 |     log_fun_t log_fun;
+       |     ^~~~~~~~~
+       |     log_fn
+./libimp-t32-v1/src/libimp_t32.recovered.c:395456:9: error: called object ‘log_fun’ is not a function or function pointer
+395456 |         log_fun(6, get_opt(), 2, (char *)mod + 7376,
+       |         ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:395445:15: note: declared here
+395445 |     log_fun_t log_fun;
+       |               ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:395465:9: error: called object ‘log_fun’ is not a function or function pointer
+395465 |         log_fun(4, get_opt(), 2, (char *)mod + 7376,
+       |         ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:395445:15: note: declared here
+395445 |     log_fun_t log_fun;
+       |               ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:395471:5: error: called object ‘log_fun’ is not a function or function pointer
+395471 |     log_fun(6, get_opt(), 2, (char *)mod + 7376,
+       |     ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:395445:15: note: declared here
+395445 |     log_fun_t log_fun;
+       |               ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘_ao_get_buf_size’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:397254:26: error: ‘aoDev’ undeclared (first use in this function); did you mean ‘aiDev’?
+397254 |         int *p = (int *)&aoDev;
+       |                          ^~~~~
+       |                          aiDev
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_AO_GetPubAttr’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:400530:68: error: request for member ‘field4’ in something not a structure or union
+400530 |                        1720, "Invalid ao device ID.\n", g_ao_attr_p->field4);
+       |                                                                    ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:400534:38: error: request for member ‘field0’ in something not a structure or union
+400534 |     ao_pub_attr->field0 = g_ao_attr_p->field0;
+       |                                      ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:400535:38: error: request for member ‘field1’ in something not a structure or union
+400535 |     ao_pub_attr->field1 = g_ao_attr_p->field1;
+       |                                      ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:400536:38: error: request for member ‘field2’ in something not a structure or union
+400536 |     ao_pub_attr->field2 = g_ao_attr_p->field2;
+       |                                      ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:400537:38: error: request for member ‘field3’ in something not a structure or union
+400537 |     ao_pub_attr->field3 = g_ao_attr_p->field3;
+       |                                      ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:400538:38: error: request for member ‘field4’ in something not a structure or union
+400538 |     ao_pub_attr->field4 = g_ao_attr_p->field4;
+       |                                      ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:400539:38: error: request for member ‘field5’ in something not a structure or union
+400539 |     ao_pub_attr->field5 = g_ao_attr_p->field5;
+       |                                      ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c:400540:38: error: request for member ‘field4’ in something not a structure or union
+400540 |     ao_pub_attr->field4 = g_ao_attr_p->field4;
+       |                                      ^~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_AO_EnableAlgo’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:405015:59: error: ‘atoi’ undeclared (first use in this function)
+405015 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)atoi)(s5 + 23144); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_AENC_ReleaseStream’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:408040:33: error: ‘audioEncChn’ undeclared (first use in this function)
+408040 |     base = (int32_t *)((char *)&audioEncChn + (arg1 * 0x38));
+       |                                 ^~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_ADEC_PollingStream’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:409483:34: error: ‘audioDencChn’ undeclared (first use in this function)
+409483 |     base = (uint32_t *)((char *)&audioDencChn + arg1 * 60);
+       |                                  ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_ADEC_GetStream’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:409536:37: error: ‘audioDencChn’ undeclared (first use in this function)
+409536 |     chn_base = (int32_t *)((char *)&audioDencChn + base_idx);
+       |                                     ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_ADEC_ReleaseStream’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:409585:33: error: ‘audioDencChn’ undeclared (first use in this function)
+409585 |     base = (int32_t *)((char *)&audioDencChn + (arg1 * 0x3c));
+       |                                 ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘_dmic_chn_disable_ref_wait’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:409890:9: error: called object ‘p_imp_log_fun’ is not a function or function pointer
+409890 |         p_imp_log_fun(6, p_log_get_option(), 2, s_dmic, s_dmic_c,
+       |         ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1761:20: note: declared here
+ 1761 | static logfun_fn_t p_imp_log_fun;
+      |                    ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:409903:13: error: called object ‘p_imp_log_fun’ is not a function or function pointer
+409903 |             p_imp_log_fun(5, p_log_get_option(), 2, s_dmic, s_dmic_c,
+       |             ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1761:20: note: declared here
+ 1761 | static logfun_fn_t p_imp_log_fun;
+      |                    ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘read_profile’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:420189:81: error: ‘fseek’ undeclared (first use in this function)
+420189 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseek)(v0, 0, 2); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:420196:59: error: ‘ftell’ undeclared (first use in this function)
+420196 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)ftell)(s0); /* jalr target resolved by relocation */
+       |                                                           ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:420317:70: error: ‘strtok’ undeclared (first use in this function)
+420317 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)strtok)(v0, (*(uint32_t *)((char *)(gp) + -32696)) + 31080); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘write_profile’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:420594:81: error: ‘fseek’ undeclared (first use in this function)
+420594 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseek)(v0, 0, 2); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:420637:59: error: ‘ftell’ undeclared (first use in this function)
+420637 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)ftell)(s5); /* jalr target resolved by relocation */
+       |                                                           ^~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘ipu_init’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:424628:40: error: ‘__got_alloc_ipu’ undeclared (first use in this function)
+424628 |     uint32_t *alloc_ptr = (uint32_t *)&__got_alloc_ipu;
+       |                                        ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘ipu_csc_nv12_to_bgra’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:426001:36: error: ‘__got_ipu_mutex’ undeclared (first use in this function)
+426001 |     mutex = *(uint32_t *)((char *)&__got_ipu_mutex);
+       |                                    ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:426004:35: error: ‘ipu_vbuf’ undeclared (first use in this function)
+426004 |     vbuf = *(uint32_t *)((char *)&ipu_vbuf);
+       |                                   ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:426005:33: error: ‘ipu_ipufd’ undeclared (first use in this function)
+426005 |     fd = *(uint32_t *)((char *)&ipu_ipufd);
+       |                                 ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_OSD_RgnRegister_Query’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:431671:21: error: ‘IMP_LOG_ERROR’ undeclared (first use in this function)
+431671 |         imp_log_fun(IMP_LOG_ERROR, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
+       |                     ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431671:51: error: ‘IMP_MODULE_ID_OSD’ undeclared (first use in this function)
+431671 |         imp_log_fun(IMP_LOG_ERROR, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
+       |                                                   ^~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431674:16: error: ‘IMP_ERR_INVALIDDEVID’ undeclared (first use in this function)
+431674 |         return IMP_ERR_INVALIDDEVID;
+       |                ^~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431677:19: error: ‘IMP_OSD_MAX_RGN_HANDLE’ undeclared (first use in this function)
+431677 |     if (handle >= IMP_OSD_MAX_RGN_HANDLE) {
+       |                   ^~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431682:16: error: ‘IMP_ERR_INVALIDHANDLE’ undeclared (first use in this function)
+431682 |         return IMP_ERR_INVALIDHANDLE;
+       |                ^~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431685:19: error: ‘IMP_OSD_MAX_GRP_NUM’ undeclared (first use in this function)
+431685 |     if (grpNum >= IMP_OSD_MAX_GRP_NUM) {
+       |                   ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431690:16: error: ‘IMP_ERR_INVALIDPARAM’ undeclared (first use in this function)
+431690 |         return IMP_ERR_INVALIDPARAM;
+       |                ^~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431703:17: error: ‘IMP_LOG_DEBUG’ undeclared (first use in this function)
+431703 |     imp_log_fun(IMP_LOG_DEBUG, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
+       |                 ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:431708:12: error: ‘IMP_OK’ undeclared (first use in this function)
+431708 |     return IMP_OK;
+       |            ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_OSD_ShowRgn’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:434227:44: error: expected expression before ‘)’ token
+434227 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
+       |                                            ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:434233:44: error: expected expression before ‘)’ token
+434233 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
+       |                                            ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:434240:44: error: expected expression before ‘)’ token
+434240 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
+       |                                            ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:434253:40: error: expected expression before ‘)’ token
+434253 |     CALL_INDIRECT(IMP_Log_Get_Option, ());
+       |                                        ^
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_OSD_Stop’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:434293:21: error: ‘get_opt_slot’ undeclared (first use in this function); did you mean ‘get_opt_t’?
+434293 |         int opt = (*get_opt_slot)();
+       |                     ^~~~~~~~~~~~
+       |                     get_opt_t
+./libimp-t32-v1/src/libimp_t32.recovered.c:434294:11: error: ‘log_slot’ undeclared (first use in this function)
+434294 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+       |           ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:434294:33: error: ‘file_slot’ undeclared (first use in this function)
+434294 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+       |                                 ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:434294:52: error: ‘name_slot’ undeclared (first use in this function)
+434294 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+       |                                                    ^~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:434294:64: error: ‘fmt_err_slot’ undeclared (first use in this function)
+434294 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+       |                                                                ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:434299:31: error: ‘gosd_slot’ undeclared (first use in this function); did you mean ‘gp_slot’?
+434299 |         char *base = (char *)*gosd_slot;
+       |                               ^~~~~~~~~
+       |                               gp_slot
+./libimp-t32-v1/src/libimp_t32.recovered.c:434303:64: error: ‘fmt_grp_slot’ undeclared (first use in this function)
+434303 |         (*log_slot)(3, opt, 2, *file_slot, 0xa25, *name_slot, *fmt_grp_slot, *name_slot, 0xa25, group);
+       |                                                                ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘ivs_processing’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:436002:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+436002 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(1, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_IVS_DestroyChn’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:437697:11: error: ‘fn_log_t’ undeclared (first use in this function)
+437697 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
+       |           ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:437697:20: error: expected ‘)’ before ‘gptab’
+437697 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
+       |         ~          ^~~~~
+       |                    )
+./libimp-t32-v1/src/libimp_t32.recovered.c:437707:20: error: expected ‘)’ before ‘gptab’
+437707 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
+       |         ~          ^~~~~
+       |                    )
+./libimp-t32-v1/src/libimp_t32.recovered.c:437717:20: error: expected ‘)’ before ‘gptab’
+437717 |         ((fn_log_t)gptab[0])(2, ((fn_log_opt_t)gptab[1])(), 2,
+       |         ~          ^~~~~
+       |                    )
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_IVS_StopRecvPic’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:437896:33: error: ‘IMP_IVS_MAX_CHN_NUM’ undeclared (first use in this function)
+437896 |     if ((unsigned int)chnNum >= IMP_IVS_MAX_CHN_NUM) {
+       |                                 ^~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:437897:9: error: called object ‘imp_log_fun_ptr’ is not a function or function pointer
+437897 |         imp_log_fun_ptr(6, IMP_Log_Get_Option_ptr(), 2,
+       |         ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1795:22: note: declared here
+ 1795 | static imp_log_fun_t imp_log_fun_ptr;
+      |                      ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:437906:9: error: called object ‘imp_log_fun_ptr’ is not a function or function pointer
+437906 |         imp_log_fun_ptr(6, IMP_Log_Get_Option_ptr(), 2,
+       |         ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1795:22: note: declared here
+ 1795 | static imp_log_fun_t imp_log_fun_ptr;
+      |                      ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:437915:9: error: called object ‘imp_log_fun_ptr’ is not a function or function pointer
+437915 |         imp_log_fun_ptr(6, IMP_Log_Get_Option_ptr(), 2,
+       |         ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1795:22: note: declared here
+ 1795 | static imp_log_fun_t imp_log_fun_ptr;
+      |                      ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:437924:9: error: called object ‘imp_log_fun_ptr’ is not a function or function pointer
+437924 |         imp_log_fun_ptr(2, IMP_Log_Get_Option_ptr(), 2,
+       |         ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1795:22: note: declared here
+ 1795 | static imp_log_fun_t imp_log_fun_ptr;
+      |                      ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:437950:5: error: called object ‘imp_log_fun_ptr’ is not a function or function pointer
+437950 |     imp_log_fun_ptr(5, IMP_Log_Get_Option_ptr(), 2,
+       |     ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1795:22: note: declared here
+ 1795 | static imp_log_fun_t imp_log_fun_ptr;
+      |                      ^~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_IVS_GetResult’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:438026:9: error: unknown type name ‘log_fun_fn’; did you mean ‘log_fun_fn_t’?
+438026 |         log_fun_fn log_fun;
+       |         ^~~~~~~~~~
+       |         log_fun_fn_t
+./libimp-t32-v1/src/libimp_t32.recovered.c:438031:20: error: ‘log_fun_fn’ undeclared (first use in this function); did you mean ‘log_fun_fn_t’?
+438031 |         log_fun = (log_fun_fn)0x80000000u + 0x8808;
+       |                    ^~~~~~~~~~
+       |                    log_fun_fn_t
+./libimp-t32-v1/src/libimp_t32.recovered.c:438031:31: error: expected ‘;’ before numeric constant
+438031 |         log_fun = (log_fun_fn)0x80000000u + 0x8808;
+       |                               ^~~~~~~~~~~
+       |                               ;
+./libimp-t32-v1/src/libimp_t32.recovered.c:438038:45: error: ‘__func___7479u’ undeclared (first use in this function)
+438038 |                         788, (const char *)&__func___7479u,
+       |                                             ^~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438036:17: error: called object ‘log_fun’ is not a function or function pointer
+438036 |                 log_fun(6, logopt, 2, (void *)0x1e7660u,
+       |                 ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438026:20: note: declared here
+438026 |         log_fun_fn log_fun;
+       |                    ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438044:25: error: called object ‘log_fun’ is not a function or function pointer
+438044 |                         log_fun(6, logopt, 2, (void *)0x1e7660u,
+       |                         ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438026:20: note: declared here
+438026 |         log_fun_fn log_fun;
+       |                    ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438054:33: error: called object ‘log_fun’ is not a function or function pointer
+438054 |                                 log_fun(6, logopt, 2, (void *)0x1e7660u,
+       |                                 ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438026:20: note: declared here
+438026 |         log_fun_fn log_fun;
+       |                    ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438065:41: error: called object ‘log_fun’ is not a function or function pointer
+438065 |                                         log_fun(6, logopt, 2, (void *)0x1e7660u,
+       |                                         ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:438026:20: note: declared here
+438026 |         log_fun_fn log_fun;
+       |                    ^~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_182f70’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:438403:38: error: ‘_imp’ undeclared (first use in this function)
+438403 |         int v0_4 = ((int (*)(void *))_imp.slot_844c)(arg1);
+       |                                      ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_183168’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:438492:29: error: ‘IMP_IVS_ReleaseData’ undeclared (first use in this function); did you mean ‘IMP_IVS_ReleaseResult’?
+438492 |     s2 = imp_alloc_move(a0, IMP_IVS_ReleaseData);
+       |                             ^~~~~~~~~~~~~~~~~~~
+       |                             IMP_IVS_ReleaseResult
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘IMP_IVS_DestroyMoveInterface’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:438936:26: error: ‘IVS_MOVE_IFC_BASE’ undeclared (first use in this function)
+438936 |         int32_t handle = IVS_MOVE_IFC_BASE + anchor;
+       |                          ^~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_1873f0’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:442057:20: error: invalid operands to binary & (have ‘unsigned char *’ and ‘int’)
+442057 |     if (g_bm_flags & 1) {
+       |         ~~~~~~~~~~ ^
+       |         |
+       |         unsigned char *
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_187624’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:442110:51: error: ‘STR_POOL_BASE’ undeclared (first use in this function)
+442110 |         IMP_LOG_WRITE(6, IMP_LOG_GET_OPTION(), 2, STR_POOL_BASE - 30848,
+       |                                                   ^~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:442112:23: error: ‘STR_POOL_ALT’ undeclared (first use in this function)
+442112 |                       STR_POOL_ALT + 32432);
+       |                       ^~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:442121:11: error: ‘FLAG_PTR’ undeclared (first use in this function)
+442121 |     if ((*FLAG_PTR & 1) != 0) {
+       |           ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_187ec8’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:442656:42: error: ‘gp_table’ undeclared (first use in this function)
+442656 |                         (int (*)(void *))gp_table[7698];
+       |                                          ^~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_188028’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:442779:5: error: too many arguments to function ‘log_call’; expected 4, have 6
+442779 |     log_call(6, pre_call(pre), 2, (const char *)0x40000008,
+       |     ^~~~~~~~
+442780 |              (const char *)0x4000000c, 122);
+       |              ~~~~~~~~~~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘shm_thread’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:445723:70: error: ‘pthread_setcancelstate’ undeclared (first use in this function); did you mean ‘pthread_testcancel’?
+445723 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t))(uintptr_t)pthread_setcancelstate)(1, 0); /* jalr target resolved by relocation */
+       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~
+       |                                                                      pthread_testcancel
+./libimp-t32-v1/src/libimp_t32.recovered.c: At top level:
+./libimp-t32-v1/src/libimp_t32.recovered.c:449206:24: error: conflicting types for ‘sub_18dc14’; have ‘int32_t(int32_t,  double,  int32_t *, float,  float,  float)’ {aka ‘int(int,  double,  int *, float,  float,  float)’}
+449206 | /* 0x18dc14 */ int32_t sub_18dc14(int32_t arg1, double arg2, int32_t *arg3,
+       |                        ^~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:449208:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+449208 | {
+       | ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:4885:5: note: previous declaration of ‘sub_18dc14’ with type ‘int()’
+ 4885 | int sub_18dc14();
+      |     ^~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:449229:32: error: conflicting types for ‘sub_18dcf4’; have ‘int32_t(int32_t,  int32_t,  int32_t,  float)’ {aka ‘int(int,  int,  int,  float)’}
+449229 | __attribute__((naked)) int32_t sub_18dcf4(int32_t arg1, int32_t arg2, int32_t arg3, float arg4)
+       |                                ^~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:449230:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+449230 | {
+       | ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:4886:5: note: previous declaration of ‘sub_18dcf4’ with type ‘int()’
+ 4886 | int sub_18dcf4();
+      |     ^~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘sub_18eae0’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:449780:23: error: storage size of ‘a’ isn’t known
+449780 |         union fp_bits a, b;
+       |                       ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:449780:26: error: storage size of ‘b’ isn’t known
+449780 |         union fp_bits a, b;
+       |                          ^
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘RC_output_param’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:449988:59: error: ‘exit’ undeclared (first use in this function)
+449988 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)exit)(1); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:1:1: note: ‘exit’ is defined in header ‘<stdlib.h>’; this is probably fixable by adding ‘#include <stdlib.h>’
+  +++ |+#include <stdlib.h>
+    1 | /* Generated by regtrace match-source --whole-program-seed. */
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘decide_Iqp_proportion_isra_62’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:450898:36: error: ‘frm_smd_lvl_thrd’ undeclared (first use in this function)
+450898 |         s6 = *(int32_t *)((char *)&frm_smd_lvl_thrd + ra * 4);
+       |                                    ^~~~~~~~~~~~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘JZ_VPU_RC_VIDEO_CFG_H264_T33’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:458013:59: error: ‘exit’ undeclared (first use in this function)
+458013 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)exit)(1); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:458013:59: note: ‘exit’ is defined in header ‘<stdlib.h>’; this is probably fixable by adding ‘#include <stdlib.h>’
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘JZ_VPU_RC_FRAME_START_H264_T33’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:460644:81: error: ‘fseeko’ undeclared (first use in this function)
+460644 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseeko)(v0, s1 * (*(uint32_t *)((char *)(s3) + 25232)), 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:461694:59: error: ‘exit’ undeclared (first use in this function)
+461694 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)exit)(1); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:461694:59: note: ‘exit’ is defined in header ‘<stdlib.h>’; this is probably fixable by adding ‘#include <stdlib.h>’
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘RC_output_param_1’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:466112:59: error: ‘exit’ undeclared (first use in this function)
+466112 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)exit)(1); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:466112:59: note: ‘exit’ is defined in header ‘<stdlib.h>’; this is probably fixable by adding ‘#include <stdlib.h>’
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘VPI_set_sliceinfo_1’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:473215:81: error: ‘fseeko’ undeclared (first use in this function)
+473215 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseeko)(s2, s3 - 1, 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘mce_cfg_test’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:479516:92: error: ‘rand’ undeclared (first use in this function); did you mean ‘ra’?
+479516 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t, uintptr_t))(uintptr_t)rand)(a0, (*(uint16_t *)((char *)(a1) + 8)) + 63, a2, a3); /* jalr target resolved by relocation */
+       |                                                                                            ^~~~
+       |                                                                                            ra
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘JZ_VPU_RC_FRAME_START_T33’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:482591:81: error: ‘fseeko’ undeclared (first use in this function)
+482591 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t, uintptr_t, uintptr_t))(uintptr_t)fseeko)(v0, s0 * (*(uint32_t *)((char *)(s2) + 25284)), 0); /* jalr target resolved by relocation */
+       |                                                                                 ^~~~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:483250:59: error: ‘exit’ undeclared (first use in this function)
+483250 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)exit)(1); /* jalr target resolved by relocation */
+       |                                                           ^~~~
+./libimp-t32-v1/src/libimp_t32.recovered.c:483250:59: note: ‘exit’ is defined in header ‘<stdlib.h>’; this is probably fixable by adding ‘#include <stdlib.h>’
+./libimp-t32-v1/src/libimp_t32.recovered.c: In function ‘__fixunsdfdi’:
+./libimp-t32-v1/src/libimp_t32.recovered.c:484031:5: error: unknown type name ‘DFunion’; did you mean ‘union’?
+484031 |     DFunion u;
+       |     ^~~~~~~
+       |     union
+./libimp-t32-v1/src/libimp_t32.recovered.c:484036:10: error: request for member ‘s’ in something not a structure or union
+484036 |         u.s.msw = (SItype)(tmp - dbl(0x41e0000000000000ULL));
+       |          ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:484037:10: error: request for member ‘s’ in something not a structure or union
+484037 |         u.s.lsw = (SItype)(a - (DFtype)u.s.msw * dbl(0x41f0000000000000ULL));
+       |          ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:484037:41: error: request for member ‘s’ in something not a structure or union
+484037 |         u.s.lsw = (SItype)(a - (DFtype)u.s.msw * dbl(0x41f0000000000000ULL));
+       |                                         ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:484039:10: error: request for member ‘s’ in something not a structure or union
+484039 |         u.s.msw = 0;
+       |          ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:484040:10: error: request for member ‘s’ in something not a structure or union
+484040 |         u.s.lsw = (SItype)a;
+       |          ^
+./libimp-t32-v1/src/libimp_t32.recovered.c:484042:13: error: request for member ‘s’ in something not a structure or union
+484042 |     return u.s.lsw;
+       |             ^
