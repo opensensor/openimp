@@ -9,6 +9,10 @@
 #define G_CHROMA_FILTER ((int16_t *)(void *)g_chromaFilter)
 #define CHROMA_FILTER_ADDR ((uintptr_t)g_chromaFilter)
 #define G_CHROMA_FILTER_ADDR ((uintptr_t)g_chromaFilter)
+#define LUMA_FILTER_BASE ((int16_t *)(void *)g_lumaFilter)
+#define LUMA_FILTER_BANK_BASE ((int16_t *)(void *)g_lumaFilter)
+#define LUMA_FILTER_ROW_HALFWORDS 8
+#define G_CHROMAFILTER_ADDR ((uintptr_t)g_chromaFilter)
 #ifndef NULL
 #define NULL ((void *)0)
 #endif
@@ -349,6 +353,8 @@ static void *__EH_FRAME_BEGIN__;
 static void *object;
 static void *__JCR_END__;
 static void *__JCR_LIST__;
+static unsigned char completed_6500;
+static unsigned int dtor_idx_6502;
 typedef int32_t (*gen_hash_32bit_t)(int32_t, int32_t, int32_t *);
 static unsigned char g_alloc[152];
 static unsigned char data_2028e4[16384];
@@ -1923,6 +1929,7 @@ static unsigned char __attribute__((aligned(4))) mt_ratio_thrd[8] = {
 };
 typedef signed int SItype;
 typedef unsigned int USItype;
+typedef union { struct { USItype lsw; USItype msw; } s; unsigned long long ll; } DFunion;
 typedef long long DItype;
 typedef unsigned long long UDItype;
 typedef float DFtype __attribute__((mode(DF)));
@@ -26747,7 +26754,7 @@ uint32_t vaddr;
             break;
     }
     if (i == 30) {
-        if (print_cnt_vtv-- == 0) {
+        if ((*(uint32_t *)(void *)print_cnt_vtv)-- == 0) {
             for (i = 0; i < 30; i++) {
                 fvol = g_framevolumes + i * 10;
                 imp_log_fun(4, IMP_Log_Get_Option(), 2, &data_1b7410,

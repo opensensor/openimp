@@ -1,511 +1,460 @@
-research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘__do_global_dtors_aux’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:5169:13: error: ‘completed_6500’ undeclared (first use in this function)
- 5169 |         if (completed_6500)
-      |             ^~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:5169:13: note: each undeclared identifier is reported only once for each function it appears in
-research/t32/repairs/whole_module/libimp_t32.repaired.c:5175:16: error: ‘dtor_idx_6502’ undeclared (first use in this function)
- 5175 |         while (dtor_idx_6502 < n) {
-      |                ^~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘continuous_dump’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:9671:33: error: ‘head’ undeclared (first use in this function); did you mean ‘read’?
- 9671 |     uint32_t v0 = *(uint32_t *)&head;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:9678:33: error: ‘head’ undeclared (first use in this function); did you mean ‘read’?
+ 9678 |     uint32_t v0 = *(uint32_t *)&head;
       |                                 ^~~~
       |                                 read
+research/t32/repairs/whole_module/libimp_t32.repaired.c:9678:33: note: each undeclared identifier is reported only once for each function it appears in
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘system_rebasetime’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:23607:27: error: ‘__got_timestamp_base’ undeclared (first use in this function); did you mean ‘timestamp_base’?
-23607 |     *(int32_t *)((char *)&__got_timestamp_base) = timestamp_base;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:23614:27: error: ‘__got_timestamp_base’ undeclared (first use in this function); did you mean ‘timestamp_base’?
+23614 |     *(int32_t *)((char *)&__got_timestamp_base) = timestamp_base;
       |                           ^~~~~~~~~~~~~~~~~~~~
       |                           timestamp_base
-research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘VBMUnlockFrameByVaddr’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:26750:26: error: lvalue required as decrement operand
-26750 |         if (print_cnt_vtv-- == 0) {
-      |                          ^~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘ivdc_regw’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:31447:21: error: ‘call_pp’ undeclared (first use in this function)
-31447 |         int ret = (*call_pp)();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:31454:21: error: ‘call_pp’ undeclared (first use in this function)
+31454 |         int ret = (*call_pp)();
       |                     ^~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:31448:56: error: ‘log_pp’ undeclared (first use in this function); did you mean ‘log_pps’?
-31448 |         (*call_pp)(6, ret, 2, 0, 0, 109, 0, 0, (void *)log_pp);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:31455:56: error: ‘log_pp’ undeclared (first use in this function); did you mean ‘log_pps’?
+31455 |         (*call_pp)(6, ret, 2, 0, 0, 109, 0, 0, (void *)log_pp);
       |                                                        ^~~~~~
       |                                                        log_pps
-research/t32/repairs/whole_module/libimp_t32.repaired.c:31452:16: error: ‘mapbase_pp’ undeclared (first use in this function); did you mean ‘mapbase’?
-31452 |     mapbase = *mapbase_pp;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:31459:16: error: ‘mapbase_pp’ undeclared (first use in this function); did you mean ‘mapbase’?
+31459 |     mapbase = *mapbase_pp;
       |                ^~~~~~~~~~
       |                mapbase
-research/t32/repairs/whole_module/libimp_t32.repaired.c:31454:14: error: ‘fd_pp’ undeclared (first use in this function)
-31454 |         if (*fd_pp != 0) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:31461:14: error: ‘fd_pp’ undeclared (first use in this function)
+31461 |         if (*fd_pp != 0) {
       |              ^~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘convert_csp_to_vpu_mode’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:37541:16: error: ‘csp_to_vpu_table’ undeclared (first use in this function)
-37541 |         return csp_to_vpu_table[csp];
+research/t32/repairs/whole_module/libimp_t32.repaired.c:37548:16: error: ‘csp_to_vpu_table’ undeclared (first use in this function)
+37548 |         return csp_to_vpu_table[csp];
       |                ^~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘private_tlb_map’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:37722:37: error: ‘last_p_index’ undeclared (first use in this function); did you mean ‘last_p_index_ptr’?
-37722 |     int *last_p_index_ptr = (int *)&last_p_index;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:37729:37: error: ‘last_p_index’ undeclared (first use in this function); did you mean ‘last_p_index_ptr’?
+37729 |     int *last_p_index_ptr = (int *)&last_p_index;
       |                                     ^~~~~~~~~~~~
       |                                     last_p_index_ptr
-research/t32/repairs/whole_module/libimp_t32.repaired.c:37723:31: error: ‘offset’ undeclared (first use in this function)
-37723 |     int *offset_ptr = (int *)&offset;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:37730:31: error: ‘offset’ undeclared (first use in this function)
+37730 |     int *offset_ptr = (int *)&offset;
       |                               ^~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:37724:31: error: ‘ptab_s’ undeclared (first use in this function); did you mean ‘ptab_s_ptr’?
-37724 |     int *ptab_s_ptr = (int *)&ptab_s;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:37731:31: error: ‘ptab_s’ undeclared (first use in this function); did you mean ‘ptab_s_ptr’?
+37731 |     int *ptab_s_ptr = (int *)&ptab_s;
       |                               ^~~~~~
       |                               ptab_s_ptr
-research/t32/repairs/whole_module/libimp_t32.repaired.c:37725:31: error: ‘vtab_s’ undeclared (first use in this function); did you mean ‘vtab_s_ptr’?
-37725 |     int *vtab_s_ptr = (int *)&vtab_s;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:37732:31: error: ‘vtab_s’ undeclared (first use in this function); did you mean ‘vtab_s_ptr’?
+37732 |     int *vtab_s_ptr = (int *)&vtab_s;
       |                               ^~~~~~
       |                               vtab_s_ptr
-research/t32/repairs/whole_module/libimp_t32.repaired.c:37726:31: error: ‘vtab_p’ undeclared (first use in this function); did you mean ‘vtab_p_ptr’?
-37726 |     int *vtab_p_ptr = (int *)&vtab_p;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:37733:31: error: ‘vtab_p’ undeclared (first use in this function); did you mean ‘vtab_p_ptr’?
+37733 |     int *vtab_p_ptr = (int *)&vtab_p;
       |                               ^~~~~~
       |                               vtab_p_ptr
-research/t32/repairs/whole_module/libimp_t32.repaired.c:37727:41: error: ‘private_tlb_init’ undeclared (first use in this function); did you mean ‘private_tlb_init_ptr’?
-37727 |     int *private_tlb_init_ptr = (int *)&private_tlb_init;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:37734:41: error: ‘private_tlb_init’ undeclared (first use in this function); did you mean ‘private_tlb_init_ptr’?
+37734 |     int *private_tlb_init_ptr = (int *)&private_tlb_init;
       |                                         ^~~~~~~~~~~~~~~~
       |                                         private_tlb_init_ptr
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘direct_encode_after_process’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:40635:5: error: cannot convert to a pointer type
-40635 |     mutex = (char *)__got__jz_direct_mutex + result * 0x18;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:40642:5: error: cannot convert to a pointer type
+40642 |     mutex = (char *)__got__jz_direct_mutex + result * 0x18;
       |     ^~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘i264e_get_param’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:113523:40: error: ‘jump_table_1c59e0’ undeclared (first use in this function); did you mean ‘jump_table_d5850’?
-113523 |     table_base = (uint32_t *)((char *)&jump_table_1c59e0 + (idx << 2));
+research/t32/repairs/whole_module/libimp_t32.repaired.c:113530:40: error: ‘jump_table_1c59e0’ undeclared (first use in this function); did you mean ‘jump_table_d5850’?
+113530 |     table_base = (uint32_t *)((char *)&jump_table_1c59e0 + (idx << 2));
        |                                        ^~~~~~~~~~~~~~~~~
        |                                        jump_table_d5850
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘codec_release_vbinfo’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:124881:16: error: void value not ignored as it ought to be
-124881 |         return hwicodec_release_vbinfo(*(int32_t *)((char *)arg1 + 0xd3c),
+research/t32/repairs/whole_module/libimp_t32.repaired.c:124888:16: error: void value not ignored as it ought to be
+124888 |         return hwicodec_release_vbinfo(*(int32_t *)((char *)arg1 + 0xd3c),
        |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-124882 |                                        *(int32_t *)((char *)arg1 + 0xd40));
+124889 |                                        *(int32_t *)((char *)arg1 + 0xd40));
        |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: At top level:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:132958:9: error: conflicting types for ‘SyntaxElementWriter_writeFlag’; have ‘int32_t(int32_t *, char)’ {aka ‘int(int *, char)’}
-132958 | int32_t SyntaxElementWriter_writeFlag(int32_t *arg1, char arg2)
+research/t32/repairs/whole_module/libimp_t32.repaired.c:132965:9: error: conflicting types for ‘SyntaxElementWriter_writeFlag’; have ‘int32_t(int32_t *, char)’ {aka ‘int(int *, char)’}
+132965 | int32_t SyntaxElementWriter_writeFlag(int32_t *arg1, char arg2)
        |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:132959:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
-132959 | {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:132966:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+132966 | {
        | ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:2667:5: note: previous declaration of ‘SyntaxElementWriter_writeFlag’ with type ‘int()’
- 2667 | int SyntaxElementWriter_writeFlag();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:2674:5: note: previous declaration of ‘SyntaxElementWriter_writeFlag’ with type ‘int()’
+ 2674 | int SyntaxElementWriter_writeFlag();
       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:144785:1: error: conflicting types for ‘filterPixelToShort_8x4’; have ‘void(unsigned char *, int,  short int *, int)’
-144785 | filterPixelToShort_8x4( unsigned char *in, int in_stride,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:144792:1: error: conflicting types for ‘filterPixelToShort_8x4’; have ‘void(unsigned char *, int,  short int *, int)’
+144792 | filterPixelToShort_8x4( unsigned char *in, int in_stride,
        | ^~~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:2806:5: note: previous declaration of ‘filterPixelToShort_8x4’ with type ‘int()’
- 2806 | int filterPixelToShort_8x4();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:2813:5: note: previous declaration of ‘filterPixelToShort_8x4’ with type ‘int()’
+ 2813 | int filterPixelToShort_8x4();
       |     ^~~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_horiz_pp_8_24x32’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:147993:23: error: ‘LUMA_FILTER_BASE’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_BASE’?
-147993 |     int16_t *filter = LUMA_FILTER_BASE +
-       |                       ^~~~~~~~~~~~~~~~
-       |                       CHROMA_FILTER_BASE
-research/t32/repairs/whole_module/libimp_t32.repaired.c:147994:37: error: ‘LUMA_FILTER_ROW_HALFWORDS’ undeclared (first use in this function)
-147994 |                       (filter_idx * LUMA_FILTER_ROW_HALFWORDS);
-       |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_horiz_ps_4_48x64’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:156878:34: error: ‘CHROMA_FILTER_GOT’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_BASE’?
-156878 |         *(const short * const *)(CHROMA_FILTER_GOT + CHROMA_FILTER_OFF)
+research/t32/repairs/whole_module/libimp_t32.repaired.c:156885:34: error: ‘CHROMA_FILTER_GOT’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_BASE’?
+156885 |         *(const short * const *)(CHROMA_FILTER_GOT + CHROMA_FILTER_OFF)
        |                                  ^~~~~~~~~~~~~~~~~
        |                                  CHROMA_FILTER_BASE
-research/t32/repairs/whole_module/libimp_t32.repaired.c:156878:54: error: ‘CHROMA_FILTER_OFF’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_BASE’?
-156878 |         *(const short * const *)(CHROMA_FILTER_GOT + CHROMA_FILTER_OFF)
+research/t32/repairs/whole_module/libimp_t32.repaired.c:156885:54: error: ‘CHROMA_FILTER_OFF’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_BASE’?
+156885 |         *(const short * const *)(CHROMA_FILTER_GOT + CHROMA_FILTER_OFF)
        |                                                      ^~~~~~~~~~~~~~~~~
        |                                                      CHROMA_FILTER_BASE
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_pp_8_8x32’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:159344:28: error: ‘G_LUMA_FILTER_GOT_SLOT’ undeclared (first use in this function)
-159344 |         int16_t *filter = *G_LUMA_FILTER_GOT_SLOT;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:159351:28: error: ‘G_LUMA_FILTER_GOT_SLOT’ undeclared (first use in this function)
+159351 |         int16_t *filter = *G_LUMA_FILTER_GOT_SLOT;
        |                            ^~~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_pp_8_64x16’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:160082:29: error: ‘LUMA_FILTER_BANK_BASE’ undeclared (first use in this function)
-160082 |     const int16_t *filter = LUMA_FILTER_BANK_BASE + (phase << 3);
-       |                             ^~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_pp_4_64x16’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:164334:31: error: ‘G_CHROMAFILTER_ADDR’ undeclared (first use in this function); did you mean ‘G_CHROMA_FILTER_ADDR’?
-164334 |     short *filter = (short *)(G_CHROMAFILTER_ADDR + (idx << 3));
-       |                               ^~~~~~~~~~~~~~~~~~~
-       |                               G_CHROMA_FILTER_ADDR
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_sp_8_32x16’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:172866:29: error: ‘luma_filter’ undeclared (first use in this function); did you mean ‘g_lumaFilter’?
-172866 |     const int16_t *filter = luma_filter + (frac << 4);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:172873:29: error: ‘luma_filter’ undeclared (first use in this function); did you mean ‘g_lumaFilter’?
+172873 |     const int16_t *filter = luma_filter + (frac << 4);
        |                             ^~~~~~~~~~~
        |                             g_lumaFilter
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_sp_4_8x4’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:175101:33: error: ‘interp_chroma_filter_base’ undeclared (first use in this function)
-175101 |         const int16_t *filter = interp_chroma_filter_base + (arg5 << 2);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:175108:33: error: ‘interp_chroma_filter_base’ undeclared (first use in this function)
+175108 |         const int16_t *filter = interp_chroma_filter_base + (arg5 << 2);
        |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_sp_4_64x64’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:178426:61: error: ‘__got_g_chromaFilter’ undeclared (first use in this function); did you mean ‘__got_g_lumaFilter’?
-178426 |     short *const *filter_slot = (short *const *)(uintptr_t)&__got_g_chromaFilter;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:178433:61: error: ‘__got_g_chromaFilter’ undeclared (first use in this function); did you mean ‘__got_g_lumaFilter’?
+178433 |     short *const *filter_slot = (short *const *)(uintptr_t)&__got_g_chromaFilter;
        |                                                             ^~~~~~~~~~~~~~~~~~~~
        |                                                             __got_g_lumaFilter
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_sp_4_64x32’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:178485:54: error: ‘GOT_BASE’ undeclared (first use in this function)
-178485 |     const short *const *got = (const short *const *)(GOT_BASE + GOT_DELTA);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:178492:54: error: ‘GOT_BASE’ undeclared (first use in this function)
+178492 |     const short *const *got = (const short *const *)(GOT_BASE + GOT_DELTA);
        |                                                      ^~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:178485:65: error: ‘GOT_DELTA’ undeclared (first use in this function)
-178485 |     const short *const *got = (const short *const *)(GOT_BASE + GOT_DELTA);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:178492:65: error: ‘GOT_DELTA’ undeclared (first use in this function)
+178492 |     const short *const *got = (const short *const *)(GOT_BASE + GOT_DELTA);
        |                                                                 ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:178486:31: error: ‘CHROMA_FILTER_GOT_OFF’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_TABLE’?
-178486 |     const short *filter = got[CHROMA_FILTER_GOT_OFF / 4] + (arg5 << 2);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:178493:31: error: ‘CHROMA_FILTER_GOT_OFF’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_TABLE’?
+178493 |     const short *filter = got[CHROMA_FILTER_GOT_OFF / 4] + (arg5 << 2);
        |                               ^~~~~~~~~~~~~~~~~~~~~
        |                               CHROMA_FILTER_TABLE
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_ss_4_16x32’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:184151:22: error: ‘G_CHROMAFILTER_SLOT’ undeclared (first use in this function); did you mean ‘G_CHROMA_FILTER_ADDR’?
-184151 |     short *filter = *G_CHROMAFILTER_SLOT;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:184158:22: error: ‘G_CHROMAFILTER_SLOT’ undeclared (first use in this function); did you mean ‘G_CHROMAFILTER_ADDR’?
+184158 |     short *filter = *G_CHROMAFILTER_SLOT;
        |                      ^~~~~~~~~~~~~~~~~~~
-       |                      G_CHROMA_FILTER_ADDR
+       |                      G_CHROMAFILTER_ADDR
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘interp_vert_ss_4_16x24’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:184714:30: error: ‘CHROMA_FILTER_GOT_SLOT’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_TABLE’?
-184714 |     const int16_t *filter = *CHROMA_FILTER_GOT_SLOT + (arg5 << 2);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:184721:30: error: ‘CHROMA_FILTER_GOT_SLOT’ undeclared (first use in this function); did you mean ‘CHROMA_FILTER_TABLE’?
+184721 |     const int16_t *filter = *CHROMA_FILTER_GOT_SLOT + (arg5 << 2);
        |                              ^~~~~~~~~~~~~~~~~~~~~~
        |                              CHROMA_FILTER_TABLE
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘extendPicBorder’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:209272:50: error: ‘__got_primitives’ undeclared (first use in this function); did you mean ‘__got_printf’?
-209272 |     result = (*(int32_t (*)(void))(*(uint32_t *)&__got_primitives + 0xb64))();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:209279:50: error: ‘__got_primitives’ undeclared (first use in this function); did you mean ‘__got_printf’?
+209279 |     result = (*(int32_t (*)(void))(*(uint32_t *)&__got_primitives + 0xb64))();
        |                                                  ^~~~~~~~~~~~~~~~
        |                                                  __got_printf
 research/t32/repairs/whole_module/libimp_t32.repaired.c: At top level:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:285926:35: error: conflicting types for ‘sub_faf9c’; have ‘int32_t(void *, float,  float)’ {aka ‘int(void *, float,  float)’}
-285926 | __attribute__((noinline)) int32_t sub_faf9c(void *arg1, float arg2, float arg3)
+research/t32/repairs/whole_module/libimp_t32.repaired.c:285933:35: error: conflicting types for ‘sub_faf9c’; have ‘int32_t(void *, float,  float)’ {aka ‘int(void *, float,  float)’}
+285933 | __attribute__((noinline)) int32_t sub_faf9c(void *arg1, float arg2, float arg3)
        |                                   ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:285927:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
-285927 | {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:285934:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+285934 | {
        | ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:4059:5: note: previous declaration of ‘sub_faf9c’ with type ‘int()’
- 4059 | int sub_faf9c();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:4066:5: note: previous declaration of ‘sub_faf9c’ with type ‘int()’
+ 4066 | int sub_faf9c();
       |     ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:285935:32: error: conflicting types for ‘sub_fafb4’; have ‘int32_t(void *, int32_t,  float,  float)’ {aka ‘int(void *, int,  float,  float)’}
-285935 | __attribute__((naked)) int32_t sub_fafb4(void *arg1, int32_t arg2, float arg3, float arg4)
+research/t32/repairs/whole_module/libimp_t32.repaired.c:285942:32: error: conflicting types for ‘sub_fafb4’; have ‘int32_t(void *, int32_t,  float,  float)’ {aka ‘int(void *, int,  float,  float)’}
+285942 | __attribute__((naked)) int32_t sub_fafb4(void *arg1, int32_t arg2, float arg3, float arg4)
        |                                ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:285936:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
-285936 | {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:285943:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+285943 | {
        | ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:4060:5: note: previous declaration of ‘sub_fafb4’ with type ‘int()’
- 4060 | int sub_fafb4();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:4067:5: note: previous declaration of ‘sub_fafb4’ with type ‘int()’
+ 4067 | int sub_fafb4();
       |     ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:286256:5: error: conflicting types for ‘sub_fb174’; have ‘int(void *, int,  int,  int,  void *, int,  int,  int,  int,  int,  int,  double,  double,  float,  int,  short int *, int,  void *, int,  float *, int,  int,  int,  int,  int,  int,  int,  int,  int,  double,  double,  double,  double,  double,  double,  int *)’
-286256 | int sub_fb174(void *arg1, int arg2, int arg3, int arg4, void *arg5,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:286263:5: error: conflicting types for ‘sub_fb174’; have ‘int(void *, int,  int,  int,  void *, int,  int,  int,  int,  int,  int,  double,  double,  float,  int,  short int *, int,  void *, int,  float *, int,  int,  int,  int,  int,  int,  int,  int,  int,  double,  double,  double,  double,  double,  double,  int *)’
+286263 | int sub_fb174(void *arg1, int arg2, int arg3, int arg4, void *arg5,
        |     ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:286264:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
-286264 | {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:286271:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+286271 | {
        | ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:4067:5: note: previous declaration of ‘sub_fb174’ with type ‘int()’
- 4067 | int sub_fb174();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:4074:5: note: previous declaration of ‘sub_fb174’ with type ‘int()’
+ 4074 | int sub_fb174();
       |     ^~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_fb928’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:287163:32: error: ‘ldc_cb_a’ undeclared (first use in this function)
-287163 |                         (void)&ldc_cb_a;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:287170:32: error: ‘ldc_cb_a’ undeclared (first use in this function)
+287170 |                         (void)&ldc_cb_a;
        |                                ^~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:287164:24: error: ‘ldc_cb_b’ undeclared (first use in this function)
-287164 |                 (void)&ldc_cb_b;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:287171:24: error: ‘ldc_cb_b’ undeclared (first use in this function)
+287171 |                 (void)&ldc_cb_b;
        |                        ^~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_fbc44’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:287468:54: error: ‘LUT_OFF’ undeclared (first use in this function)
-287468 |         lut = *(const float *)((const char *)arg14 + LUT_OFF);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:287475:54: error: ‘LUT_OFF’ undeclared (first use in this function)
+287475 |         lut = *(const float *)((const char *)arg14 + LUT_OFF);
        |                                                      ^~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘riscv_mem_alloc’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:295604:9: error: invalid type argument of unary ‘*’ (have ‘uintptr_t’ {aka ‘unsigned int’})
-295604 |     if (*gISPdev == 1) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:295611:9: error: invalid type argument of unary ‘*’ (have ‘uintptr_t’ {aka ‘unsigned int’})
+295611 |     if (*gISPdev == 1) {
        |         ^~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_ISP_Close’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:296354:59: error: ‘func_deinit’ undeclared (first use in this function); did you mean ‘func_init’?
-296354 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)func_deinit)(a0); /* jalr target resolved by relocation */
+research/t32/repairs/whole_module/libimp_t32.repaired.c:296361:59: error: ‘func_deinit’ undeclared (first use in this function); did you mean ‘func_init’?
+296361 |     v0 = (uintptr_t)((uintptr_t (*)(uintptr_t))(uintptr_t)func_deinit)(a0); /* jalr target resolved by relocation */
        |                                                           ^~~~~~~~~~~
        |                                                           func_init
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_ISP_DisableTuning’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:299318:33: error: ‘g_isp_deamon_mutex’ undeclared (first use in this function)
-299318 |     pthread_mutex_lock((void *)&g_isp_deamon_mutex);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:299325:33: error: ‘g_isp_deamon_mutex’ undeclared (first use in this function)
+299325 |     pthread_mutex_lock((void *)&g_isp_deamon_mutex);
        |                                 ^~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:299320:42: error: ‘g_isp_deamon_init’ undeclared (first use in this function); did you mean ‘deamon_init’?
-299320 |     uint32_t deamon_init = *(uint32_t *)&g_isp_deamon_init;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:299327:42: error: ‘g_isp_deamon_init’ undeclared (first use in this function); did you mean ‘deamon_init’?
+299327 |     uint32_t deamon_init = *(uint32_t *)&g_isp_deamon_init;
        |                                          ^~~~~~~~~~~~~~~~~
        |                                          deamon_init
-research/t32/repairs/whole_module/libimp_t32.repaired.c:299322:46: error: ‘g_isp_deamon_info’ undeclared (first use in this function); did you mean ‘deamon_info’?
-299322 |         uint32_t deamon_info = *(uint32_t *)&g_isp_deamon_info;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:299329:46: error: ‘g_isp_deamon_info’ undeclared (first use in this function); did you mean ‘deamon_info’?
+299329 |         uint32_t deamon_info = *(uint32_t *)&g_isp_deamon_info;
        |                                              ^~~~~~~~~~~~~~~~~
        |                                              deamon_info
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_ISP_LDC_GetAttr’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:341373:46: error: ‘ISP_TS_FILE’ undeclared (first use in this function)
-341373 |         IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1567,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:341380:46: error: ‘ISP_TS_FILE’ undeclared (first use in this function)
+341380 |         IMP_LOG_FUN(5, logopt, 2, "IMP-ISP", ISP_TS_FILE, 0x1567,
        |                                              ^~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:341374:13: error: ‘ISP_TS_FNAME’ undeclared (first use in this function)
-341374 |             ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:341381:13: error: ‘ISP_TS_FNAME’ undeclared (first use in this function)
+341381 |             ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
        |             ^~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:341374:27: error: ‘ISP_TS_WARN’ undeclared (first use in this function)
-341374 |             ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:341381:27: error: ‘ISP_TS_WARN’ undeclared (first use in this function)
+341381 |             ISP_TS_FNAME, ISP_TS_WARN, "IMP_ISP_LDC_GetAttr", 0x1567, 0x100a);
        |                           ^~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:341376:27: error: ‘ISP_TS_DEPR’ undeclared (first use in this function)
-341376 |             ISP_TS_FNAME, ISP_TS_DEPR);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:341383:27: error: ‘ISP_TS_DEPR’ undeclared (first use in this function)
+341383 |             ISP_TS_FNAME, ISP_TS_DEPR);
        |                           ^~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘JZ_ISP_LDC_online_Get_LUT’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:353503:9: error: invalid type argument of unary ‘*’ (have ‘uintptr_t’ {aka ‘unsigned int’})
-353503 |     if (*gISPdev == 0) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:353510:9: error: invalid type argument of unary ‘*’ (have ‘uintptr_t’ {aka ‘unsigned int’})
+353510 |     if (*gISPdev == 0) {
        |         ^~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘tree_travel’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:366219:15: error: ‘got_pos_info’ undeclared (first use in this function)
-366219 |         ent = got_pos_info + point_cnt;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:366226:15: error: ‘got_pos_info’ undeclared (first use in this function)
+366226 |         ent = got_pos_info + point_cnt;
        |               ^~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:366219:30: error: ‘point_cnt’ undeclared (first use in this function)
-366219 |         ent = got_pos_info + point_cnt;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:366226:30: error: ‘point_cnt’ undeclared (first use in this function)
+366226 |         ent = got_pos_info + point_cnt;
        |                              ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:366221:18: error: ‘point_x’ undeclared (first use in this function)
-366221 |         ent->x = point_x;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:366228:18: error: ‘point_x’ undeclared (first use in this function)
+366228 |         ent->x = point_x;
        |                  ^~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:366222:18: error: ‘point_y’ undeclared (first use in this function)
-366222 |         ent->y = point_y;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:366229:18: error: ‘point_y’ undeclared (first use in this function)
+366229 |         ent->y = point_y;
        |                  ^~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘func_get_local_ip_ipv4’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:373039:19: error: ‘__got_ipnum’ undeclared (first use in this function)
-373039 |     *(uint32_t *)&__got_ipnum = 0;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:373046:19: error: ‘__got_ipnum’ undeclared (first use in this function)
+373046 |     *(uint32_t *)&__got_ipnum = 0;
        |                   ^~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘tisp_version_check_isp’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:376749:36: error: ‘__got_ispFd’ undeclared (first use in this function); did you mean ‘__gfp_ispFd’?
-376749 |         int *__gfp_ispFd = (int *)&__got_ispFd;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:376756:36: error: ‘__got_ispFd’ undeclared (first use in this function); did you mean ‘__gfp_ispFd’?
+376756 |         int *__gfp_ispFd = (int *)&__got_ispFd;
        |                                    ^~~~~~~~~~~
        |                                    __gfp_ispFd
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_AI_SetGain’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:395350:23: error: ‘IMP_AI_MAX_DEV_NUM’ undeclared (first use in this function)
-395350 |         if (ai_dev >= IMP_AI_MAX_DEV_NUM) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:395357:23: error: ‘IMP_AI_MAX_DEV_NUM’ undeclared (first use in this function)
+395357 |         if (ai_dev >= IMP_AI_MAX_DEV_NUM) {
        |                       ^~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:395363:31: error: ‘IMP_AI_MAX_CHN_NUM’ undeclared (first use in this function)
-395363 |         ai = aiDev + ai_dev * IMP_AI_MAX_CHN_NUM;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:395370:31: error: ‘IMP_AI_MAX_CHN_NUM’ undeclared (first use in this function)
+395370 |         ai = aiDev + ai_dev * IMP_AI_MAX_CHN_NUM;
        |                               ^~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:395379:63: error: ‘IMP_AI_CHN_GAIN_OFF’ undeclared (first use in this function)
-395379 |         *(int *)((char *)ai + (ai_chn << 7) + (ai_chn << 9) + IMP_AI_CHN_GAIN_OFF) = gain;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:395386:63: error: ‘IMP_AI_CHN_GAIN_OFF’ undeclared (first use in this function)
+395386 |         *(int *)((char *)ai + (ai_chn << 7) + (ai_chn << 9) + IMP_AI_CHN_GAIN_OFF) = gain;
        |                                                               ^~~~~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘_ao_get_buf_size’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:397316:26: error: ‘aoDev’ undeclared (first use in this function); did you mean ‘aiDev’?
-397316 |         int *p = (int *)&aoDev;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:397323:26: error: ‘aoDev’ undeclared (first use in this function); did you mean ‘aiDev’?
+397323 |         int *p = (int *)&aoDev;
        |                          ^~~~~
        |                          aiDev
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_AO_GetPubAttr’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400592:68: error: request for member ‘field4’ in something not a structure or union
-400592 |                        1720, "Invalid ao device ID.\n", g_ao_attr_p->field4);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400599:68: error: request for member ‘field4’ in something not a structure or union
+400599 |                        1720, "Invalid ao device ID.\n", g_ao_attr_p->field4);
        |                                                                    ^~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400596:38: error: request for member ‘field0’ in something not a structure or union
-400596 |     ao_pub_attr->field0 = g_ao_attr_p->field0;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400603:38: error: request for member ‘field0’ in something not a structure or union
+400603 |     ao_pub_attr->field0 = g_ao_attr_p->field0;
        |                                      ^~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400597:38: error: request for member ‘field1’ in something not a structure or union
-400597 |     ao_pub_attr->field1 = g_ao_attr_p->field1;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400604:38: error: request for member ‘field1’ in something not a structure or union
+400604 |     ao_pub_attr->field1 = g_ao_attr_p->field1;
        |                                      ^~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400598:38: error: request for member ‘field2’ in something not a structure or union
-400598 |     ao_pub_attr->field2 = g_ao_attr_p->field2;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400605:38: error: request for member ‘field2’ in something not a structure or union
+400605 |     ao_pub_attr->field2 = g_ao_attr_p->field2;
        |                                      ^~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400599:38: error: request for member ‘field3’ in something not a structure or union
-400599 |     ao_pub_attr->field3 = g_ao_attr_p->field3;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400606:38: error: request for member ‘field3’ in something not a structure or union
+400606 |     ao_pub_attr->field3 = g_ao_attr_p->field3;
        |                                      ^~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400600:38: error: request for member ‘field4’ in something not a structure or union
-400600 |     ao_pub_attr->field4 = g_ao_attr_p->field4;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400607:38: error: request for member ‘field4’ in something not a structure or union
+400607 |     ao_pub_attr->field4 = g_ao_attr_p->field4;
        |                                      ^~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400601:38: error: request for member ‘field5’ in something not a structure or union
-400601 |     ao_pub_attr->field5 = g_ao_attr_p->field5;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400608:38: error: request for member ‘field5’ in something not a structure or union
+400608 |     ao_pub_attr->field5 = g_ao_attr_p->field5;
        |                                      ^~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:400602:38: error: request for member ‘field4’ in something not a structure or union
-400602 |     ao_pub_attr->field4 = g_ao_attr_p->field4;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:400609:38: error: request for member ‘field4’ in something not a structure or union
+400609 |     ao_pub_attr->field4 = g_ao_attr_p->field4;
        |                                      ^~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_AENC_ReleaseStream’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:408102:33: error: ‘audioEncChn’ undeclared (first use in this function)
-408102 |     base = (int32_t *)((char *)&audioEncChn + (arg1 * 0x38));
+research/t32/repairs/whole_module/libimp_t32.repaired.c:408109:33: error: ‘audioEncChn’ undeclared (first use in this function)
+408109 |     base = (int32_t *)((char *)&audioEncChn + (arg1 * 0x38));
        |                                 ^~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_ADEC_PollingStream’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:409545:34: error: ‘audioDencChn’ undeclared (first use in this function)
-409545 |     base = (uint32_t *)((char *)&audioDencChn + arg1 * 60);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:409552:34: error: ‘audioDencChn’ undeclared (first use in this function)
+409552 |     base = (uint32_t *)((char *)&audioDencChn + arg1 * 60);
        |                                  ^~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_ADEC_GetStream’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:409598:37: error: ‘audioDencChn’ undeclared (first use in this function)
-409598 |     chn_base = (int32_t *)((char *)&audioDencChn + base_idx);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:409605:37: error: ‘audioDencChn’ undeclared (first use in this function)
+409605 |     chn_base = (int32_t *)((char *)&audioDencChn + base_idx);
        |                                     ^~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_ADEC_ReleaseStream’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:409647:33: error: ‘audioDencChn’ undeclared (first use in this function)
-409647 |     base = (int32_t *)((char *)&audioDencChn + (arg1 * 0x3c));
+research/t32/repairs/whole_module/libimp_t32.repaired.c:409654:33: error: ‘audioDencChn’ undeclared (first use in this function)
+409654 |     base = (int32_t *)((char *)&audioDencChn + (arg1 * 0x3c));
        |                                 ^~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘ipu_init’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:424690:40: error: ‘__got_alloc_ipu’ undeclared (first use in this function)
-424690 |     uint32_t *alloc_ptr = (uint32_t *)&__got_alloc_ipu;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:424697:40: error: ‘__got_alloc_ipu’ undeclared (first use in this function)
+424697 |     uint32_t *alloc_ptr = (uint32_t *)&__got_alloc_ipu;
        |                                        ^~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘ipu_csc_nv12_to_bgra’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:426063:36: error: ‘__got_ipu_mutex’ undeclared (first use in this function)
-426063 |     mutex = *(uint32_t *)((char *)&__got_ipu_mutex);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:426070:36: error: ‘__got_ipu_mutex’ undeclared (first use in this function)
+426070 |     mutex = *(uint32_t *)((char *)&__got_ipu_mutex);
        |                                    ^~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:426066:35: error: ‘ipu_vbuf’ undeclared (first use in this function)
-426066 |     vbuf = *(uint32_t *)((char *)&ipu_vbuf);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:426073:35: error: ‘ipu_vbuf’ undeclared (first use in this function)
+426073 |     vbuf = *(uint32_t *)((char *)&ipu_vbuf);
        |                                   ^~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:426067:33: error: ‘ipu_ipufd’ undeclared (first use in this function)
-426067 |     fd = *(uint32_t *)((char *)&ipu_ipufd);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:426074:33: error: ‘ipu_ipufd’ undeclared (first use in this function)
+426074 |     fd = *(uint32_t *)((char *)&ipu_ipufd);
        |                                 ^~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_OSD_RgnRegister_Query’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431733:21: error: ‘IMP_LOG_ERROR’ undeclared (first use in this function)
-431733 |         imp_log_fun(IMP_LOG_ERROR, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431740:21: error: ‘IMP_LOG_ERROR’ undeclared (first use in this function)
+431740 |         imp_log_fun(IMP_LOG_ERROR, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
        |                     ^~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431733:51: error: ‘IMP_MODULE_ID_OSD’ undeclared (first use in this function)
-431733 |         imp_log_fun(IMP_LOG_ERROR, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431740:51: error: ‘IMP_MODULE_ID_OSD’ undeclared (first use in this function)
+431740 |         imp_log_fun(IMP_LOG_ERROR, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
        |                                                   ^~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431736:16: error: ‘IMP_ERR_INVALIDDEVID’ undeclared (first use in this function)
-431736 |         return IMP_ERR_INVALIDDEVID;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431743:16: error: ‘IMP_ERR_INVALIDDEVID’ undeclared (first use in this function)
+431743 |         return IMP_ERR_INVALIDDEVID;
        |                ^~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431739:19: error: ‘IMP_OSD_MAX_RGN_HANDLE’ undeclared (first use in this function)
-431739 |     if (handle >= IMP_OSD_MAX_RGN_HANDLE) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431746:19: error: ‘IMP_OSD_MAX_RGN_HANDLE’ undeclared (first use in this function)
+431746 |     if (handle >= IMP_OSD_MAX_RGN_HANDLE) {
        |                   ^~~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431744:16: error: ‘IMP_ERR_INVALIDHANDLE’ undeclared (first use in this function)
-431744 |         return IMP_ERR_INVALIDHANDLE;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431751:16: error: ‘IMP_ERR_INVALIDHANDLE’ undeclared (first use in this function)
+431751 |         return IMP_ERR_INVALIDHANDLE;
        |                ^~~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431747:19: error: ‘IMP_OSD_MAX_GRP_NUM’ undeclared (first use in this function)
-431747 |     if (grpNum >= IMP_OSD_MAX_GRP_NUM) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431754:19: error: ‘IMP_OSD_MAX_GRP_NUM’ undeclared (first use in this function)
+431754 |     if (grpNum >= IMP_OSD_MAX_GRP_NUM) {
        |                   ^~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431752:16: error: ‘IMP_ERR_INVALIDPARAM’ undeclared (first use in this function)
-431752 |         return IMP_ERR_INVALIDPARAM;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431759:16: error: ‘IMP_ERR_INVALIDPARAM’ undeclared (first use in this function)
+431759 |         return IMP_ERR_INVALIDPARAM;
        |                ^~~~~~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431765:17: error: ‘IMP_LOG_DEBUG’ undeclared (first use in this function)
-431765 |     imp_log_fun(IMP_LOG_DEBUG, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431772:17: error: ‘IMP_LOG_DEBUG’ undeclared (first use in this function)
+431772 |     imp_log_fun(IMP_LOG_DEBUG, imp_log_level, IMP_MODULE_ID_OSD, &data_1ddfb4,
        |                 ^~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:431770:12: error: ‘IMP_OK’ undeclared (first use in this function)
-431770 |     return IMP_OK;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:431777:12: error: ‘IMP_OK’ undeclared (first use in this function)
+431777 |     return IMP_OK;
        |            ^~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_OSD_ShowRgn’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434289:44: error: expected expression before ‘)’ token
-434289 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
-       |                                            ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434295:44: error: expected expression before ‘)’ token
-434295 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434296:44: error: expected expression before ‘)’ token
+434296 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
        |                                            ^
 research/t32/repairs/whole_module/libimp_t32.repaired.c:434302:44: error: expected expression before ‘)’ token
 434302 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
        |                                            ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434315:40: error: expected expression before ‘)’ token
-434315 |     CALL_INDIRECT(IMP_Log_Get_Option, ());
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434309:44: error: expected expression before ‘)’ token
+434309 |         CALL_INDIRECT(IMP_Log_Get_Option, ());
+       |                                            ^
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434322:40: error: expected expression before ‘)’ token
+434322 |     CALL_INDIRECT(IMP_Log_Get_Option, ());
        |                                        ^
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_OSD_Stop’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434355:21: error: ‘get_opt_slot’ undeclared (first use in this function); did you mean ‘get_opt_t’?
-434355 |         int opt = (*get_opt_slot)();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434362:21: error: ‘get_opt_slot’ undeclared (first use in this function); did you mean ‘get_opt_t’?
+434362 |         int opt = (*get_opt_slot)();
        |                     ^~~~~~~~~~~~
        |                     get_opt_t
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434356:11: error: ‘log_slot’ undeclared (first use in this function)
-434356 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434363:11: error: ‘log_slot’ undeclared (first use in this function)
+434363 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
        |           ^~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434356:33: error: ‘file_slot’ undeclared (first use in this function)
-434356 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434363:33: error: ‘file_slot’ undeclared (first use in this function)
+434363 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
        |                                 ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434356:52: error: ‘name_slot’ undeclared (first use in this function)
-434356 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434363:52: error: ‘name_slot’ undeclared (first use in this function)
+434363 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
        |                                                    ^~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434356:64: error: ‘fmt_err_slot’ undeclared (first use in this function)
-434356 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434363:64: error: ‘fmt_err_slot’ undeclared (first use in this function)
+434363 |         (*log_slot)(6, opt, 2, *file_slot, 0xa1f, *name_slot, *fmt_err_slot, *name_slot);
        |                                                                ^~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434361:31: error: ‘gosd_slot’ undeclared (first use in this function); did you mean ‘gp_slot’?
-434361 |         char *base = (char *)*gosd_slot;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434368:31: error: ‘gosd_slot’ undeclared (first use in this function); did you mean ‘gp_slot’?
+434368 |         char *base = (char *)*gosd_slot;
        |                               ^~~~~~~~~
        |                               gp_slot
-research/t32/repairs/whole_module/libimp_t32.repaired.c:434365:64: error: ‘fmt_grp_slot’ undeclared (first use in this function)
-434365 |         (*log_slot)(3, opt, 2, *file_slot, 0xa25, *name_slot, *fmt_grp_slot, *name_slot, 0xa25, group);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:434372:64: error: ‘fmt_grp_slot’ undeclared (first use in this function)
+434372 |         (*log_slot)(3, opt, 2, *file_slot, 0xa25, *name_slot, *fmt_grp_slot, *name_slot, 0xa25, group);
        |                                                                ^~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_IVS_DestroyChn’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:437759:11: error: ‘fn_log_t’ undeclared (first use in this function)
-437759 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:437766:11: error: ‘fn_log_t’ undeclared (first use in this function)
+437766 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
        |           ^~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:437759:20: error: expected ‘)’ before ‘gptab’
-437759 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:437766:20: error: expected ‘)’ before ‘gptab’
+437766 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
        |         ~          ^~~~~
        |                    )
-research/t32/repairs/whole_module/libimp_t32.repaired.c:437769:20: error: expected ‘)’ before ‘gptab’
-437769 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:437776:20: error: expected ‘)’ before ‘gptab’
+437776 |         ((fn_log_t)gptab[0])(6, ((fn_log_opt_t)gptab[1])(), 2,
        |         ~          ^~~~~
        |                    )
-research/t32/repairs/whole_module/libimp_t32.repaired.c:437779:20: error: expected ‘)’ before ‘gptab’
-437779 |         ((fn_log_t)gptab[0])(2, ((fn_log_opt_t)gptab[1])(), 2,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:437786:20: error: expected ‘)’ before ‘gptab’
+437786 |         ((fn_log_t)gptab[0])(2, ((fn_log_opt_t)gptab[1])(), 2,
        |         ~          ^~~~~
        |                    )
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_IVS_StopRecvPic’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:437958:33: error: ‘IMP_IVS_MAX_CHN_NUM’ undeclared (first use in this function)
-437958 |     if ((unsigned int)chnNum >= IMP_IVS_MAX_CHN_NUM) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:437965:33: error: ‘IMP_IVS_MAX_CHN_NUM’ undeclared (first use in this function)
+437965 |     if ((unsigned int)chnNum >= IMP_IVS_MAX_CHN_NUM) {
        |                                 ^~~~~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_IVS_GetResult’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:438100:45: error: ‘__func___7479u’ undeclared (first use in this function)
-438100 |                         788, (const char *)&__func___7479u,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:438107:45: error: ‘__func___7479u’ undeclared (first use in this function)
+438107 |                         788, (const char *)&__func___7479u,
        |                                             ^~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_182f70’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:438465:38: error: ‘_imp’ undeclared (first use in this function)
-438465 |         int v0_4 = ((int (*)(void *))_imp.slot_844c)(arg1);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:438472:38: error: ‘_imp’ undeclared (first use in this function)
+438472 |         int v0_4 = ((int (*)(void *))_imp.slot_844c)(arg1);
        |                                      ^~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘IMP_IVS_DestroyMoveInterface’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:438998:26: error: ‘IVS_MOVE_IFC_BASE’ undeclared (first use in this function)
-438998 |         int32_t handle = IVS_MOVE_IFC_BASE + anchor;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:439005:26: error: ‘IVS_MOVE_IFC_BASE’ undeclared (first use in this function)
+439005 |         int32_t handle = IVS_MOVE_IFC_BASE + anchor;
        |                          ^~~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_1873f0’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:442119:20: error: invalid operands to binary & (have ‘unsigned char *’ and ‘int’)
-442119 |     if (g_bm_flags & 1) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:442126:20: error: invalid operands to binary & (have ‘unsigned char *’ and ‘int’)
+442126 |     if (g_bm_flags & 1) {
        |         ~~~~~~~~~~ ^
        |         |
        |         unsigned char *
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_187624’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:442172:51: error: ‘STR_POOL_BASE’ undeclared (first use in this function)
-442172 |         IMP_LOG_WRITE(6, IMP_LOG_GET_OPTION(), 2, STR_POOL_BASE - 30848,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:442179:51: error: ‘STR_POOL_BASE’ undeclared (first use in this function)
+442179 |         IMP_LOG_WRITE(6, IMP_LOG_GET_OPTION(), 2, STR_POOL_BASE - 30848,
        |                                                   ^~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:442174:23: error: ‘STR_POOL_ALT’ undeclared (first use in this function)
-442174 |                       STR_POOL_ALT + 32432);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:442181:23: error: ‘STR_POOL_ALT’ undeclared (first use in this function)
+442181 |                       STR_POOL_ALT + 32432);
        |                       ^~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:442183:11: error: ‘FLAG_PTR’ undeclared (first use in this function)
-442183 |     if ((*FLAG_PTR & 1) != 0) {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:442190:11: error: ‘FLAG_PTR’ undeclared (first use in this function)
+442190 |     if ((*FLAG_PTR & 1) != 0) {
        |           ^~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_187ec8’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:442718:42: error: ‘gp_table’ undeclared (first use in this function)
-442718 |                         (int (*)(void *))gp_table[7698];
+research/t32/repairs/whole_module/libimp_t32.repaired.c:442725:42: error: ‘gp_table’ undeclared (first use in this function)
+442725 |                         (int (*)(void *))gp_table[7698];
        |                                          ^~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_188028’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:442841:5: error: too many arguments to function ‘log_call’; expected 4, have 6
-442841 |     log_call(6, pre_call(pre), 2, (const char *)0x40000008,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:442848:5: error: too many arguments to function ‘log_call’; expected 4, have 6
+442848 |     log_call(6, pre_call(pre), 2, (const char *)0x40000008,
        |     ^~~~~~~~
-442842 |              (const char *)0x4000000c, 122);
+442849 |              (const char *)0x4000000c, 122);
        |              ~~~~~~~~~~~~~~~~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: At top level:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:449268:24: error: conflicting types for ‘sub_18dc14’; have ‘int32_t(int32_t,  double,  int32_t *, float,  float,  float)’ {aka ‘int(int,  double,  int *, float,  float,  float)’}
-449268 | /* 0x18dc14 */ int32_t sub_18dc14(int32_t arg1, double arg2, int32_t *arg3,
+research/t32/repairs/whole_module/libimp_t32.repaired.c:449275:24: error: conflicting types for ‘sub_18dc14’; have ‘int32_t(int32_t,  double,  int32_t *, float,  float,  float)’ {aka ‘int(int,  double,  int *, float,  float,  float)’}
+449275 | /* 0x18dc14 */ int32_t sub_18dc14(int32_t arg1, double arg2, int32_t *arg3,
        |                        ^~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:449270:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
-449270 | {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:449277:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+449277 | {
        | ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:4954:5: note: previous declaration of ‘sub_18dc14’ with type ‘int()’
- 4954 | int sub_18dc14();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:4961:5: note: previous declaration of ‘sub_18dc14’ with type ‘int()’
+ 4961 | int sub_18dc14();
       |     ^~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:449291:32: error: conflicting types for ‘sub_18dcf4’; have ‘int32_t(int32_t,  int32_t,  int32_t,  float)’ {aka ‘int(int,  int,  int,  float)’}
-449291 | __attribute__((naked)) int32_t sub_18dcf4(int32_t arg1, int32_t arg2, int32_t arg3, float arg4)
+research/t32/repairs/whole_module/libimp_t32.repaired.c:449298:32: error: conflicting types for ‘sub_18dcf4’; have ‘int32_t(int32_t,  int32_t,  int32_t,  float)’ {aka ‘int(int,  int,  int,  float)’}
+449298 | __attribute__((naked)) int32_t sub_18dcf4(int32_t arg1, int32_t arg2, int32_t arg3, float arg4)
        |                                ^~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c:449292:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
-449292 | {
+research/t32/repairs/whole_module/libimp_t32.repaired.c:449299:1: note: an argument type that has a default promotion cannot match an empty parameter name list declaration
+449299 | {
        | ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:4955:5: note: previous declaration of ‘sub_18dcf4’ with type ‘int()’
- 4955 | int sub_18dcf4();
+research/t32/repairs/whole_module/libimp_t32.repaired.c:4962:5: note: previous declaration of ‘sub_18dcf4’ with type ‘int()’
+ 4962 | int sub_18dcf4();
       |     ^~~~~~~~~~
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘sub_18eae0’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:449842:23: error: storage size of ‘a’ isn’t known
-449842 |         union fp_bits a, b;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:449849:23: error: storage size of ‘a’ isn’t known
+449849 |         union fp_bits a, b;
        |                       ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:449842:26: error: storage size of ‘b’ isn’t known
-449842 |         union fp_bits a, b;
+research/t32/repairs/whole_module/libimp_t32.repaired.c:449849:26: error: storage size of ‘b’ isn’t known
+449849 |         union fp_bits a, b;
        |                          ^
 research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘decide_Iqp_proportion_isra_62’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:450960:36: error: ‘frm_smd_lvl_thrd’ undeclared (first use in this function)
-450960 |         s6 = *(int32_t *)((char *)&frm_smd_lvl_thrd + ra * 4);
+research/t32/repairs/whole_module/libimp_t32.repaired.c:450967:36: error: ‘frm_smd_lvl_thrd’ undeclared (first use in this function)
+450967 |         s6 = *(int32_t *)((char *)&frm_smd_lvl_thrd + ra * 4);
        |                                    ^~~~~~~~~~~~~~~~
-research/t32/repairs/whole_module/libimp_t32.repaired.c: In function ‘__fixunsdfdi’:
-research/t32/repairs/whole_module/libimp_t32.repaired.c:484093:5: error: unknown type name ‘DFunion’; did you mean ‘union’?
-484093 |     DFunion u;
-       |     ^~~~~~~
-       |     union
-research/t32/repairs/whole_module/libimp_t32.repaired.c:484098:10: error: request for member ‘s’ in something not a structure or union
-484098 |         u.s.msw = (SItype)(tmp - dbl(0x41e0000000000000ULL));
-       |          ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:484099:10: error: request for member ‘s’ in something not a structure or union
-484099 |         u.s.lsw = (SItype)(a - (DFtype)u.s.msw * dbl(0x41f0000000000000ULL));
-       |          ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:484099:41: error: request for member ‘s’ in something not a structure or union
-484099 |         u.s.lsw = (SItype)(a - (DFtype)u.s.msw * dbl(0x41f0000000000000ULL));
-       |                                         ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:484101:10: error: request for member ‘s’ in something not a structure or union
-484101 |         u.s.msw = 0;
-       |          ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:484102:10: error: request for member ‘s’ in something not a structure or union
-484102 |         u.s.lsw = (SItype)a;
-       |          ^
-research/t32/repairs/whole_module/libimp_t32.repaired.c:484104:13: error: request for member ‘s’ in something not a structure or union
-484104 |     return u.s.lsw;
-       |             ^
