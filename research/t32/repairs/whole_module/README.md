@@ -2,7 +2,7 @@
 
 `libimp_t32.repaired.c` is a separate copy of the generated whole-program seed.
 The original source under `../../src/` and its audit hash remain unchanged.
-This checkpoint reduced GCC 16 structural errors from **342 to 167** using the
+This checkpoint reduced GCC 16 structural errors from **342 to 125** using the
 T32 toolchain with `-fpermissive`. It does **not** compile yet.
 
 The first pass fixed duplicate type declarations, an undefined packed load
