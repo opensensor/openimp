@@ -13,6 +13,7 @@
 #define LUMA_FILTER_BANK_BASE ((int16_t *)(void *)g_lumaFilter)
 #define LUMA_FILTER_ROW_HALFWORDS 8
 #define G_CHROMAFILTER_ADDR ((uintptr_t)g_chromaFilter)
+#define got_pos_info ((struct tree_pt_entry *)(void *)pos_info)
 #ifndef NULL
 #define NULL ((void *)0)
 #endif
@@ -357,6 +358,19 @@ static unsigned char completed_6500;
 static unsigned int dtor_idx_6502;
 typedef int32_t (*gen_hash_32bit_t)(int32_t, int32_t, int32_t *);
 static unsigned char g_alloc[152];
+/* Symbol-backed BSS/GOT placeholders from the T32 whole-binary export. */
+static uintptr_t head;
+static uintptr_t __got_timestamp_base;
+static int last_p_index, offset, ptab_s, vtab_s, vtab_p, private_tlb_init;
+static unsigned char g_isp_deamon_mutex[24];
+static uint32_t g_isp_deamon_init, g_isp_deamon_info;
+static unsigned char pos_info[0x6c];
+static unsigned int point_cnt;
+static int point_x, point_y;
+static uintptr_t __got_ipnum, __got_ispFd, __got_alloc_ipu, __got_ipu_mutex;
+static int aoDev;
+static unsigned char audioEncChn[0x330], audioDencChn[0x1fc];
+static uintptr_t ipu_vbuf, ipu_ipufd;
 static unsigned char data_2028e4[16384];
 static unsigned char data_2054a0[16384];
 static unsigned char data_205578[16384];
@@ -1897,7 +1911,7 @@ struct bm_ivs {
     int32_t len;
 };
 static unsigned char g_bm_flags[16384];
-typedef int32_t (*bm_log_fn)(int32_t, int32_t, int32_t, const char *);
+typedef int32_t (*bm_log_fn)();
 typedef int32_t (*bm_strlen_fn)(const char *);
 static bm_log_fn gp_log;
 static bm_strlen_fn gp_strlen;
@@ -1930,6 +1944,7 @@ static unsigned char __attribute__((aligned(4))) mt_ratio_thrd[8] = {
 typedef signed int SItype;
 typedef unsigned int USItype;
 typedef union { struct { USItype lsw; USItype msw; } s; unsigned long long ll; } DFunion;
+union fp_bits { uint64_t u; double d; };
 typedef long long DItype;
 typedef unsigned long long UDItype;
 typedef float DFtype __attribute__((mode(DF)));
@@ -2671,7 +2686,7 @@ void SyntaxElementWriter_init();
 int32_t SyntaxElementWriter_writeCode();
 int32_t SyntaxElementWriter_writeUvlc();
 int32_t SyntaxElementWriter_writeSvlc();
-int SyntaxElementWriter_writeFlag();
+int32_t SyntaxElementWriter_writeFlag(int32_t *, char);
 int32_t Entropy_init();
 int32_t Entropy_codePPS();
 int32_t Entropy_codeProfileTier();
@@ -2810,7 +2825,7 @@ void filterPixelToShort_4x32();
 int filterPixelToShort_6x8();
 void filterPixelToShort_6x16();
 int32_t filterPixelToShort_8x2();
-int filterPixelToShort_8x4();
+void filterPixelToShort_8x4(unsigned char *, int, short *, int);
 int filterPixelToShort_8x6();
 int32_t filterPixelToShort_8x8();
 void filterPixelToShort_8x12();
@@ -4063,15 +4078,12 @@ int32_t sub_fae48();
 int32_t sub_fae6c();
 int sub_fae7c();
 int32_t sub_faf84();
-int sub_faf9c();
-int sub_fafb4();
 int32_t sub_fb03c();
 int32_t sub_fb050();
 int32_t sub_fb0c0();
 int32_t sub_fb0fc();
 int32_t sub_fb118();
 int32_t sub_fb144();
-int sub_fb174();
 int32_t sub_fb1c0();
 int32_t sub_fb1d4();
 int32_t sub_fb23c();
@@ -4958,8 +4970,6 @@ int32_t sub_18db44();
 int32_t sub_18db7c();
 int32_t sub_18dbb8();
 int32_t sub_18dc04();
-int sub_18dc14();
-int sub_18dcf4();
 int32_t sub_18dd98();
 void sub_18ddc4();
 int32_t sub_18df40();
@@ -156882,8 +156892,7 @@ int arg5;
 int arg6;
 {
     const short *filter =
-        *(const short * const *)(CHROMA_FILTER_GOT + CHROMA_FILTER_OFF)
-        + (arg5 << 3);
+        (const short *)(void *)g_chromaFilter + (arg5 << 3);
     unsigned char *src = (unsigned char *)arg1 - 1;
     short *dst = (short *)arg3;
     int rows;
@@ -159348,7 +159357,7 @@ int32_t arg5;
 	int32_t stride = arg2;
 	char *dst = arg3;
 	char *src = (char *)arg1 - 3 * stride;
-	int16_t *filter = *G_LUMA_FILTER_GOT_SLOT;
+	int16_t *filter = (int16_t *)(void *)g_lumaFilter;
 	int32_t i = 32;
 
 	do {
@@ -172870,7 +172879,7 @@ int32_t frac;
 {
     const int32_t hstride = stride * 2;
     int16_t *row = src - stride * 6;
-    const int16_t *filter = luma_filter + (frac << 4);
+    const int16_t *filter = (const int16_t *)(void *)g_lumaFilter + (frac << 4);
     int32_t rows = 16;
     int16_t *p0, *p1, *p2, *p3, *p4, *p5, *p6, *p7, *end;
     char *out;
@@ -175105,7 +175114,7 @@ char *arg3;
 int32_t arg4;
 int32_t arg5;
 {
-	const int16_t *filter = interp_chroma_filter_base + (arg5 << 2);
+	const int16_t *filter = (const int16_t *)(void *)g_chromaFilter + (arg5 << 2);
 	int16_t *src = (int16_t *)arg1 - arg2;
 	char *dst = arg3;
 	int32_t row;
@@ -178430,9 +178439,9 @@ int32_t arg4;
 int32_t arg5;
 {
     int i = 0;
-    short *const *filter_slot = (short *const *)(uintptr_t)&__got_g_chromaFilter;
+    short *filter_slot = (short *)(void *)g_chromaFilter;
     short *src = (short *)arg1 - arg2;
-    short *filter = *filter_slot + (arg5 << 2);
+    short *filter = filter_slot + (arg5 << 2);
     char *dst = arg3;
     int32_t step = arg2 * 2;
     int32_t result = 0;
@@ -178489,8 +178498,7 @@ char *arg3;
 int32_t arg4;
 int32_t arg5;
 {
-    const short *const *got = (const short *const *)(GOT_BASE + GOT_DELTA);
-    const short *filter = got[CHROMA_FILTER_GOT_OFF / 4] + (arg5 << 2);
+    const short *filter = (const short *)(void *)g_chromaFilter + (arg5 << 2);
     short *src = (short *)arg1;
     char *dst = arg3;
     short *p0, *p1, *p2, *p3, *stop;
@@ -184155,7 +184163,7 @@ int arg5;
 {
     short *src = (short *)arg1;
     short *out0 = (short *)arg3;
-    short *filter = *G_CHROMAFILTER_SLOT;
+    short *filter = (short *)(void *)g_chromaFilter;
     short *coef = filter + (arg5 << 2);
     short *j = src - arg2;
     short result = 0;
@@ -184718,7 +184726,7 @@ int32_t arg5;
     int i = 0;
     int16_t *j = (int16_t *)arg1 - arg2;
     int16_t *out = (int16_t *)arg3;
-    const int16_t *filter = *CHROMA_FILTER_GOT_SLOT + (arg5 << 2);
+    const int16_t *filter = (const int16_t *)(void *)g_chromaFilter + (arg5 << 2);
     int16_t result = 0;
 
     for (int32_t i = 24; i != 0; i--) {
@@ -400596,17 +400604,17 @@ IMPAoPubAttr *ao_pub_attr;
     if (ao_dev) {
         imp_log_fun_fp(6, IMP_Log_Get_Option_fp(), 2, "IMP_AO_GetPubAttr",
                        "/home_a/ingenic/isvp_t33/proj/sdk-lv3/src/imp/audio/ao.c",
-                       1720, "Invalid ao device ID.\n", g_ao_attr_p->field4);
+                       1720, "Invalid ao device ID.\n", ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field4);
         return -1;
     }
 
-    ao_pub_attr->field0 = g_ao_attr_p->field0;
-    ao_pub_attr->field1 = g_ao_attr_p->field1;
-    ao_pub_attr->field2 = g_ao_attr_p->field2;
-    ao_pub_attr->field3 = g_ao_attr_p->field3;
-    ao_pub_attr->field4 = g_ao_attr_p->field4;
-    ao_pub_attr->field5 = g_ao_attr_p->field5;
-    ao_pub_attr->field4 = g_ao_attr_p->field4;
+    ao_pub_attr->field0 = ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field0;
+    ao_pub_attr->field1 = ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field1;
+    ao_pub_attr->field2 = ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field2;
+    ao_pub_attr->field3 = ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field3;
+    ao_pub_attr->field4 = ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field4;
+    ao_pub_attr->field5 = ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field5;
+    ao_pub_attr->field4 = ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field4;
 
     return 0;
 }

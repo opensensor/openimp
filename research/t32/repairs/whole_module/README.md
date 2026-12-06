@@ -2,7 +2,7 @@
 
 `libimp_t32.repaired.c` is a separate copy of the generated whole-program seed.
 The original source under `../../src/` and its audit hash remain unchanged.
-This checkpoint reduced GCC 16 structural errors from **342 to 111** using the
+This checkpoint reduced GCC 16 structural errors from **342 to 56** using the
 T32 toolchain with `-fpermissive`. It does **not** compile yet.
 
 The first pass fixed duplicate type declarations, an undefined packed load
@@ -20,3 +20,8 @@ the source type-safe. `compile-error.txt` is the current diagnostic snapshot.
 Run `T32_CC=/path/to/mipsel-linux-gcc sh research/t32/repairs/whole_module/check.sh`
 to reproduce the current failure. No object or library from this source should
 be deployed.
+
+The latest pass corrected conflicting prototypes, used the generated AO attribute
+structure explicitly, consolidated filter table references, and added BSS/GOT
+symbol declarations backed by names and addresses in the Binary Ninja export.
+Their C types and sizes remain provisional.
