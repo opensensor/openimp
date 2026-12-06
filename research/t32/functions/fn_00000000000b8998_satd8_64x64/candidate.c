@@ -1,0 +1,25 @@
+int32_t satd8_64x64(char* arg1, int32_t arg2, char* arg3, int32_t arg4)
+{
+    int32_t result = 0;
+    int32_t i = 16;
+    int32_t stride1 = arg2 << 2;
+    int32_t stride2 = arg4 << 2;
+    char* p1 = arg1;
+    char* p2 = arg3;
+
+    do {
+        char* end1 = p1 + 64;
+        char* q1 = p1;
+        char* q2 = p2;
+        do {
+            result += satd_8x4((uintptr_t)q1, arg2, (uintptr_t)q2, arg4);
+            q1 += 8;
+            q2 += 8;
+        } while (q1 != end1);
+        p1 += stride1;
+        p2 += stride2;
+        i--;
+    } while (i != 0);
+
+    return result;
+}

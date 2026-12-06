@@ -1,0 +1,86 @@
+int32_t interp_vert_ps_8_32x16(int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4, int32_t arg5)
+{
+    int32_t stride = arg2;
+    int32_t stride2 = stride << 1;
+    int32_t stride3 = stride2 + stride;
+    int32_t stride8 = stride << 3;
+    int32_t out_stride2 = arg4 << 1;
+    int32_t filter_shift = arg5 << 4;
+    int32_t loop_count = 16;
+    int32_t tail_adjust = stride2 - stride8;
+    int32_t *out = (int32_t *)arg3;
+    char *j = (char *)(arg1 - stride3);
+    int16_t *filter = (int16_t *)(*(uintptr_t *)((char *)0 + 0) + filter_shift);
+    char *end = j + 32;
+    char *p1 = j + stride;
+    char *p2 = p1 + stride;
+    char *p3 = p2 + stride;
+    char *p4 = p3 + stride;
+    char *p5 = p4 + stride;
+    char *p6 = p5 + stride;
+    char *p7 = p6 + stride;
+    char *next_j = p7;
+    int32_t out_word = 0;
+    int32_t out_index = 0;
+    int32_t out_stride_words = out_stride2 >> 2;
+    int32_t tail_words = tail_adjust >> 2;
+    int64_t acc;
+    int32_t v0;
+    int32_t v1;
+    int32_t a0;
+    int32_t a1;
+    int32_t a2;
+    int32_t a3;
+    int32_t t0;
+    int32_t t1;
+    int32_t t2;
+    int32_t t3;
+    int32_t t4;
+    int32_t t5;
+    int32_t t6;
+    int32_t t7;
+    int32_t s0;
+    int32_t s1;
+    int32_t s2;
+    int32_t s3;
+    int32_t s4;
+    int32_t s5;
+    int32_t s6;
+    int32_t s7;
+    int32_t s8;
+    int32_t t8;
+    int32_t t9;
+
+    filter = (int16_t *)(uintptr_t)filter;
+    out = (int32_t *)(uintptr_t)arg3;
+    j = (char *)(uintptr_t)(arg1 - stride3);
+    end = j + 32;
+    p1 = j + stride;
+    p2 = p1 + stride;
+    p3 = p2 + stride;
+    p4 = p3 + stride;
+    p5 = p4 + stride;
+    p6 = p5 + stride;
+    p7 = p6 + stride;
+    next_j = p7;
+    t8 = (int32_t)(uintptr_t)j;
+    s8 = (int32_t)(uintptr_t)end;
+    s5 = (int32_t)(uintptr_t)p1;
+    s4 = (int32_t)(uintptr_t)p2;
+    s3 = (int32_t)(uintptr_t)p3;
+    s2 = (int32_t)(uintptr_t)p4;
+    s1 = (int32_t)(uintptr_t)p5;
+    s0 = (int32_t)(uintptr_t)p6;
+    s7 = (int32_t)(uintptr_t)p7;
+    s6 = (int32_t)(uintptr_t)arg3;
+    t9 = (int32_t)(uintptr_t)filter;
+
+outer:
+    s6 = (int32_t)(uintptr_t)arg3;
+    s8 = t8 + 32;
+    s5 = t8 + stride;
+    s4 = s5 + stride;
+    s3 = s4 + stride;
+    s2 = s3 + stride;
+    s1 =
+}
