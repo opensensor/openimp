@@ -13,8 +13,8 @@ T32_CC=/path/to/mipsel-linux-gcc sh research/t32/repairs/whole_module/check.sh
 ```
 
 This is an object compile milestone. It is not a link or runtime validation.
-The compiled object still has 214 undefined symbol entries, including generated
-pseudocalls such as `CALL_T9`, `IMP_LOG_WRITE`, and `IMP_BASE_MOVE_PROCESS`.
+The compiled object still has 206 unique undefined symbols. See
+`undefined-symbols.md` for the link triage; generated pseudocalls remain.
 `-fpermissive` is needed because GCC 16 rejects pointer conversions accepted by
 the GCC 5 toolchain used during candidate generation. The generated C is not
 type-safe or assembly-equivalent. Do not deploy this object or a library built

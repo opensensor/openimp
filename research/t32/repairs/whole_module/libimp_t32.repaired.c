@@ -30,9 +30,14 @@
 #define IMP_IVS_MAX_CHN_NUM 65
 #define STR_POOL_BASE ((const char *)0x1f0000u) /* OEM GOT -32724 */
 #define STR_POOL_ALT ((const char *)0x1e0000u) /* OEM GOT -32696 */
-extern int dump_base_move_ivs; /* OEM GOT -31808 */
+int dump_base_move_ivs; /* OEM BSS address 0x226260, GOT -31808 */
 #define FLAG_PTR (&dump_base_move_ivs)
 #define CALL_INDIRECT(fn, args) fn args
+#define IMP_GET_LOG_OPT() IMP_Log_Get_Option()
+#define IMP_LOG_GET_OPTION() IMP_Log_Get_Option()
+#define IMP_LOG_FUN(...) imp_log_fun(__VA_ARGS__)
+#define IMP_LOG_WRITE(...) imp_log_fun(__VA_ARGS__)
+#define IMP_BASE_MOVE_PROCESS(...) imp_base_move_process(__VA_ARGS__)
 #ifndef NULL
 #define NULL ((void *)0)
 #endif
@@ -400635,7 +400640,7 @@ int ao_dev;
 IMPAoPubAttr *ao_pub_attr;
 {
     if (ao_dev) {
-        imp_log_fun_fp(6, IMP_Log_Get_Option_fp(), 2, "IMP_AO_GetPubAttr",
+        imp_log_fun(6, IMP_Log_Get_Option(), 2, "IMP_AO_GetPubAttr",
                        "/home_a/ingenic/isvp_t33/proj/sdk-lv3/src/imp/audio/ao.c",
                        1720, "Invalid ao device ID.\n", ((IMPAoPubAttr *)(void *)g_ao_attr_p)->field4);
         return -1;
